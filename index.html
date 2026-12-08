@@ -4,33 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Michael Angelo Visuals — Photography &amp; Visual Storytelling</title>
-  <!-- Browser Tab Favicon & Apple Touch Icon using ./logo_2.jpg -->
+  <!-- Browser tab favicon and Apple touch icon using logo_2.jpg -->
   <link rel="icon" type="image/jpeg" href="./logo_2.jpg" />
   <link rel="apple-touch-icon" href="./logo_2.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
   <style>
+    /* =====================================================================
+       DESIGN TOKENS: White (#FFFFFF), Warm Cream (#FAF7F2),
+       Champagne-Gold (#C6A45C / #B08D42), High-Contrast Charcoal (#1E1E1E)
+       ===================================================================== */
     :root {
-      --bg-white: #ffffff;
-      --bg-cream: #faf7f2;
-      --bg-cream-alt: #f3ece0;
-      --ink-charcoal: #1e1e1e;
-      --ink-muted: #575046;
-      --gold-champagne: #c6a45c;
-      --gold-deep: #b08d42;
-      --gold-border: #e5d4b0;
-      --radius-card: 24px;
+      --bg-white: #FFFFFF;
+      --bg-cream: #FAF7F2;
+      --bg-cream-alt: #F3ECE0;
+      --ink-charcoal: #1E1E1E;
+      --ink-muted: #595248;
+      --gold-champagne: #C6A45C;
+      --gold-deep: #B08D42;
+      --gold-soft: #E5D3AE;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
       --radius-pill: 9999px;
-      --shadow-soft: 0 10px 30px rgba(30, 30, 30, 0.05);
+      --shadow-card: 0 10px 30px rgba(30, 30, 30, 0.05);
+      --shadow-gold: 0 12px 32px rgba(176, 141, 66, 0.18);
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -40,15 +39,16 @@
 
     body {
       margin: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-cream);
       color: var(--ink-charcoal);
       line-height: 1.6;
       overflow-x: hidden;
     }
 
-    .font-editorial {
-      font-family: "Cormorant Garamond", Georgia, serif;
+    img, video {
+      max-width: 100%;
+      display: block;
     }
 
     a {
@@ -56,17 +56,13 @@
       text-decoration: none;
     }
 
-    button,
-    input,
-    select,
-    textarea {
+    button, input, select, textarea {
       font-family: inherit;
-      color: inherit;
     }
 
     .container {
       width: 100%;
-      max-width: 1152px;
+      max-width: 1140px;
       margin-left: auto;
       margin-right: auto;
       padding-left: 20px;
@@ -80,17 +76,182 @@
       }
     }
 
-    /* Sticky Top Navbar */
-    .site-header {
+    /* =====================================================================
+       POP-UP LOGO INTRO SPLASH SCREEN
+       ===================================================================== */
+    #logoSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      background: radial-gradient(circle at center, #FFFFFF 0%, #FAF7F2 65%, #EFE4CE 100%);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #logoSplash.is-hiding {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #logoSplash.is-gone {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    .splash-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 32px 36px;
+      border-radius: var(--radius-xl);
+      background: var(--bg-white);
+      border: 1px solid var(--gold-soft);
+      box-shadow: var(--shadow-gold);
+      animation: logoPopUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      overflow: hidden;
+    }
+
+    .splash-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(198, 164, 92, 0.22) 50%,
+        transparent 100%
+      );
+      animation: goldShimmer 1.35s ease 0.2s forwards;
+      pointer-events: none;
+    }
+
+    .splash-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold-champagne), #F4E6C4, var(--gold-deep));
+      box-shadow: 0 0 0 8px rgba(198, 164, 92, 0.14);
+      animation: pulseGoldRing 1.5s ease-in-out infinite;
+    }
+
+    .splash-logo-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--bg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .splash-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .splash-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-charcoal);
+      text-align: center;
+    }
+
+    .splash-sub {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      text-align: center;
+    }
+
+    .splash-skip-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold-soft);
+      background: var(--bg-white);
+      color: var(--ink-charcoal);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .splash-skip-btn:hover {
+      background: var(--bg-cream-alt);
+      border-color: var(--gold-deep);
+    }
+
+    @keyframes logoPopUp {
+      0% {
+        opacity: 0;
+        transform: scale(0.76) translateY(14px);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.03) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes goldShimmer {
+      0% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes pulseGoldRing {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(198, 164, 92, 0.14); }
+      50% { box-shadow: 0 0 0 12px rgba(198, 164, 92, 0.24); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #logoSplash,
+      .splash-card,
+      .splash-card::after,
+      .splash-ring,
+      .photo-slide.is-active .photo-slide-img,
+      .photo-slide.is-active .photo-slide-caption {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* =====================================================================
+       STICKY TOP NAVBAR
+       ===================================================================== */
+    .navbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--gold-border);
+      border-bottom: 1px solid var(--gold-soft);
     }
 
-    .header-inner {
+    .navbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -100,7 +261,7 @@
     }
 
     .brand-link {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 12px;
       min-width: 0;
@@ -109,11 +270,11 @@
     .brand-logo-box {
       width: 44px;
       height: 44px;
-      border-radius: 14px;
+      border-radius: 50%;
       overflow: hidden;
-      border: 1px solid var(--gold-border);
-      background-color: var(--bg-cream);
-      display: inline-flex;
+      border: 1.5px solid var(--gold-champagne);
+      background: var(--bg-cream);
+      display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
@@ -123,47 +284,45 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
-    .brand-text-wrap {
+    .brand-text-group {
       display: flex;
       flex-direction: column;
       min-width: 0;
     }
 
-    .brand-title {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 20px;
+    .brand-name {
+      font-size: 1.05rem;
       font-weight: 700;
-      line-height: 1.1;
       color: var(--ink-charcoal);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    @media (min-width: 640px) {
-      .brand-title {
-        font-size: 24px;
-      }
-    }
-
-    .brand-sub {
-      font-size: 10px;
+    .brand-tagline {
+      font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-links {
       display: none;
       align-items: center;
       gap: 24px;
-      font-size: 14px;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-deep);
     }
 
     @media (min-width: 768px) {
@@ -172,113 +331,91 @@
       }
     }
 
-    .nav-links a:hover {
-      color: var(--gold-deep);
-    }
-
-    .btn-gold {
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 11px 20px;
       border-radius: var(--radius-pill);
-      background-color: var(--gold-deep);
-      color: var(--bg-white);
-      font-size: 13px;
-      font-weight: 600;
       border: 1px solid var(--gold-deep);
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-gold:hover {
-      background-color: #967532;
-      border-color: #967532;
-    }
-
-    .btn-dark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: var(--radius-pill);
-      background-color: var(--ink-charcoal);
+      background: linear-gradient(135deg, var(--gold-champagne), var(--gold-deep));
       color: var(--bg-white);
-      font-size: 13px;
+      font-size: 0.875rem;
       font-weight: 600;
-      border: 1px solid var(--ink-charcoal);
       cursor: pointer;
-      transition: background-color 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 4px 14px rgba(176, 141, 66, 0.22);
     }
 
-    .btn-dark:hover {
-      background-color: #343434;
+    .btn-primary:hover {
+      box-shadow: 0 6px 18px rgba(176, 141, 66, 0.32);
+      transform: translateY(-1px);
     }
 
-    .btn-outline {
+    .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
+      padding: 11px 18px;
       border-radius: var(--radius-pill);
-      background-color: var(--bg-white);
+      border: 1px solid var(--gold-soft);
+      background: var(--bg-white);
       color: var(--ink-charcoal);
-      font-size: 13px;
+      font-size: 0.875rem;
       font-weight: 600;
-      border: 1px solid var(--gold-border);
       cursor: pointer;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-outline:hover {
-      background-color: var(--bg-cream);
+    .btn-secondary:hover {
+      background: var(--bg-cream-alt);
       border-color: var(--gold-champagne);
     }
 
-    /* Hero Section */
+    /* =====================================================================
+       HERO SECTION WITH ./bg.jpg + FALLBACKS
+       ===================================================================== */
     .hero-section {
       position: relative;
       overflow: hidden;
-      border-bottom: 1px solid var(--gold-border);
-      background: linear-gradient(135deg, #ffffff 0%, #faf7f2 55%, #f1e6d0 100%);
-      padding-top: 52px;
-      padding-bottom: 56px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF7F2 55%, #F2E7D2 100%);
+      border-bottom: 1px solid var(--gold-soft);
+      padding-top: 56px;
+      padding-bottom: 64px;
     }
 
     @media (min-width: 768px) {
       .hero-section {
         padding-top: 76px;
-        padding-bottom: 80px;
+        padding-bottom: 84px;
       }
     }
 
-    .hero-bg-img {
+    .hero-bg-layer {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.24;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.22;
       pointer-events: none;
-      user-select: none;
     }
 
-    .hero-overlay {
+    .hero-scrim {
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        90deg,
+        115deg,
         rgba(255, 255, 255, 0.92) 0%,
-        rgba(250, 247, 242, 0.85) 55%,
+        rgba(250, 247, 242, 0.86) 55%,
         rgba(243, 236, 224, 0.78) 100%
       );
       pointer-events: none;
     }
 
-    .hero-grid {
+    .hero-content {
       position: relative;
       z-index: 2;
       display: grid;
@@ -288,9 +425,9 @@
     }
 
     @media (min-width: 1024px) {
-      .hero-grid {
-        grid-template-columns: 1.55fr 1fr;
-        gap: 36px;
+      .hero-content {
+        grid-template-columns: 1.45fr 0.85fr;
+        gap: 40px;
       }
     }
 
@@ -300,127 +437,116 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: var(--radius-pill);
-      background-color: var(--bg-white);
-      border: 1px solid var(--gold-border);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      background: var(--bg-white);
+      border: 1px solid var(--gold-soft);
       color: var(--gold-deep);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
     .eyebrow-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: var(--gold-deep);
+      background: var(--gold-deep);
     }
 
     .hero-title {
       margin: 16px 0 14px;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 40px;
-      font-weight: 600;
-      line-height: 1.08;
+      font-size: 2.25rem;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 700;
       color: var(--ink-charcoal);
     }
 
     @media (min-width: 640px) {
       .hero-title {
-        font-size: 54px;
+        font-size: 3rem;
       }
     }
 
-    .hero-title em {
-      font-style: italic;
-      font-weight: 500;
+    .hero-title-accent {
       color: var(--gold-deep);
     }
 
-    .hero-desc {
-      margin: 0;
-      max-width: 620px;
-      font-size: 15px;
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 1rem;
       color: var(--ink-muted);
-    }
-
-    @media (min-width: 640px) {
-      .hero-desc {
-        font-size: 17px;
-      }
+      max-width: 620px;
     }
 
     .hero-actions {
-      margin-top: 24px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .hero-snapshot {
-      background-color: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-card);
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius-xl);
       padding: 24px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-card);
     }
 
-    .snapshot-label {
+    .hero-panel-heading {
       margin: 0 0 14px;
-      font-size: 11px;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold-deep);
     }
 
-    .snapshot-item {
-      padding-top: 12px;
-      padding-bottom: 12px;
-      border-top: 1px solid #f0e6d2;
-    }
-
-    .snapshot-item:first-of-type {
-      padding-top: 0;
-      border-top: none;
-    }
-
-    .snapshot-item:last-of-type {
-      padding-bottom: 0;
-    }
-
-    .snapshot-item-title {
+    .hero-panel-list {
       margin: 0;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-panel-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--bg-cream-alt);
+    }
+
+    .hero-panel-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .hero-panel-title {
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--ink-charcoal);
     }
 
-    .snapshot-item-sub {
-      margin: 3px 0 0;
-      font-size: 12px;
+    .hero-panel-desc {
+      font-size: 0.82rem;
       color: var(--ink-muted);
+      margin-top: 2px;
     }
 
-    /* Section Card Wrapper */
-    .page-section {
-      padding-top: 28px;
-      padding-bottom: 28px;
-    }
-
-    @media (min-width: 640px) {
-      .page-section {
-        padding-top: 36px;
-        padding-bottom: 36px;
-      }
+    /* =====================================================================
+       SECTION SHARED STYLES
+       ===================================================================== */
+    .section-block {
+      padding-top: 44px;
+      padding-bottom: 44px;
     }
 
     .surface-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius-card);
+      background: var(--bg-white);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius-xl);
       padding: 24px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-card);
     }
 
     @media (min-width: 640px) {
@@ -431,59 +557,43 @@
 
     .section-eyebrow {
       margin: 0 0 6px;
-      font-size: 11px;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold-deep);
     }
 
     .section-heading {
-      margin: 0;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 32px;
-      font-weight: 600;
-      line-height: 1.15;
+      margin: 0 0 10px;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 700;
       color: var(--ink-charcoal);
     }
 
     @media (min-width: 640px) {
       .section-heading {
-        font-size: 40px;
+        font-size: 2.1rem;
       }
     }
 
-    /* Profile & Direct Channels */
-    .profile-top {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid #f0e6d2;
-    }
-
-    @media (min-width: 1024px) {
-      .profile-top {
-        grid-template-columns: 5fr 7fr;
-        gap: 32px;
-      }
-    }
-
-    .profile-copy p {
-      margin: 0 0 12px;
-      font-size: 15px;
+    .section-subtext {
+      margin: 0;
+      font-size: 0.95rem;
       color: var(--ink-muted);
+      max-width: 680px;
     }
 
-    .profile-copy p:last-child {
-      margin-bottom: 0;
-    }
-
+    /* =====================================================================
+       DIRECT CHANNELS & SOCIALS GRID
+       ===================================================================== */
     .channels-grid {
-      margin-top: 24px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
+      margin-top: 24px;
     }
 
     @media (min-width: 640px) {
@@ -498,14 +608,14 @@
       justify-content: space-between;
       gap: 12px;
       padding: 14px 16px;
-      border-radius: 18px;
-      background-color: var(--bg-cream);
-      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-soft);
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .channel-card:hover {
-      background-color: var(--bg-cream-alt);
+      background: var(--bg-cream-alt);
       border-color: var(--gold-champagne);
     }
 
@@ -520,45 +630,33 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
+      color: var(--bg-white);
       flex-shrink: 0;
     }
 
-    .badge-fb {
-      background-color: #1877f2;
-    }
-
-    .badge-ig {
-      background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
-    }
-
-    .badge-mail {
-      background-color: var(--gold-deep);
-    }
-
-    .badge-phone {
-      background-color: #6f5ce6;
-    }
+    .badge-fb { background: #1877F2; }
+    .badge-ig1 { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); }
+    .badge-ig2 { background: linear-gradient(45deg, #F58529, #DD2A7B, #515BD4); }
+    .badge-mail { background: var(--gold-deep); }
+    .badge-phone { background: #6E5CE6; }
 
     .channel-meta {
       min-width: 0;
     }
 
     .channel-label {
-      margin: 0;
-      font-size: 10px;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
 
     .channel-value {
-      margin: 2px 0 0;
-      font-size: 14px;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--ink-charcoal);
       white-space: nowrap;
@@ -569,79 +667,81 @@
     .channel-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
     .mini-copy-btn {
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--gold-border);
-      background-color: var(--bg-white);
+      border: 1px solid var(--gold-soft);
+      background: var(--bg-white);
       color: var(--ink-charcoal);
-      font-size: 11px;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .mini-copy-btn:hover {
-      background-color: var(--gold-champagne);
+      background: var(--gold-champagne);
       color: var(--bg-white);
-      border-color: var(--gold-champagne);
+      border-color: var(--gold-deep);
     }
 
-    /* Event Photo Carousel */
-    .carousel-header {
+    /* =====================================================================
+       EVENT PHOTO CAROUSEL
+       ===================================================================== */
+    .carousel-top-row {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
-    @media (min-width: 1024px) {
-      .carousel-header {
+    @media (min-width: 860px) {
+      .carousel-top-row {
         flex-direction: row;
         align-items: flex-end;
         justify-content: space-between;
       }
     }
 
-    .filter-row {
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .filter-pill {
-      padding: 8px 15px;
+    .filter-btn {
+      padding: 8px 16px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--gold-border);
-      background-color: var(--bg-white);
+      border: 1px solid var(--gold-soft);
+      background: var(--bg-cream);
       color: var(--ink-charcoal);
-      font-size: 12px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .filter-pill:hover {
-      background-color: var(--bg-cream);
+    .filter-btn:hover {
+      border-color: var(--gold-deep);
+      background: var(--bg-cream-alt);
     }
 
-    .filter-pill.is-active {
-      background-color: var(--gold-deep);
+    .filter-btn.is-active {
+      background: var(--gold-deep);
       border-color: var(--gold-deep);
       color: var(--bg-white);
     }
 
     .photo-stage {
       position: relative;
-      width: 100%;
       height: 360px;
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      background-color: var(--bg-cream);
-      border: 1px solid var(--gold-border);
+      background: var(--bg-cream-alt);
+      border: 1px solid var(--gold-soft);
     }
 
     @media (min-width: 640px) {
@@ -656,25 +756,17 @@
       }
     }
 
-    @keyframes subtleZoom {
-      0% {
-        transform: scale(1);
-      }
-      100% {
-        transform: scale(1.05);
-      }
-    }
-
     .photo-slide {
       position: absolute;
       inset: 0;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      z-index: 1;
     }
 
-    .photo-slide.is-filtered-out {
+    .photo-slide.is-hidden-filter {
       display: none;
     }
 
@@ -685,73 +777,90 @@
       z-index: 2;
     }
 
-    .photo-slide.is-active .photo-img {
-      animation: subtleZoom 6s ease-out forwards;
-    }
-
-    .photo-img {
+    .photo-slide-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+    }
+
+    .photo-slide.is-active .photo-slide-img {
+      animation: gentleZoom 6.5s ease-out forwards;
+    }
+
+    @keyframes gentleZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
     }
 
     .photo-fallback {
       width: 100%;
       height: 100%;
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
       padding: 28px;
-      background: linear-gradient(135deg, #ffffff 0%, #faf7f2 55%, #efe3ca 100%);
+      text-align: center;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF7F2 55%, #EFE2C6 100%);
     }
 
-    .photo-caption-bar {
+    .photo-fallback.is-visible {
+      display: flex;
+    }
+
+    .photo-slide-overlay {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 20px 22px;
-      background: linear-gradient(to top, rgba(30, 30, 30, 0.84), rgba(30, 30, 30, 0.35) 70%, transparent);
+      inset: auto 0 0 0;
+      padding: 24px;
+      background: linear-gradient(to top, rgba(30, 30, 30, 0.84), rgba(30, 30, 30, 0.35) 65%, transparent);
       color: var(--bg-white);
     }
 
-    .photo-tag {
+    .photo-slide-caption {
+      max-width: 620px;
+    }
+
+    .photo-slide.is-active .photo-slide-caption {
+      animation: captionFadeUp 0.5s ease-out forwards;
+    }
+
+    @keyframes captionFadeUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-tag {
       display: inline-block;
       padding: 3px 10px;
       border-radius: var(--radius-pill);
-      background-color: var(--gold-champagne);
+      background: var(--gold-champagne);
       color: var(--ink-charcoal);
-      font-size: 10px;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 6px;
     }
 
-    .photo-caption-title {
+    .slide-heading {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .slide-desc {
       margin: 0;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 26px;
-      font-weight: 600;
-      line-height: 1.15;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.92);
     }
 
-    .photo-caption-sub {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .carousel-footer-bar {
-      margin-top: 16px;
+    .carousel-footer-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      margin-top: 16px;
     }
 
     .carousel-btn-group {
@@ -760,58 +869,61 @@
       gap: 8px;
     }
 
-    .dots-wrap {
+    .dots-row {
       display: flex;
       flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
-      gap: 6px;
     }
 
     .dot-btn {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       padding: 0;
       border-radius: var(--radius-pill);
       border: 1px solid var(--gold-deep);
-      background-color: #e6d5b2;
+      background: var(--gold-soft);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: width 0.25s ease, background-color 0.25s ease;
     }
 
     .dot-btn.is-active {
-      width: 24px;
-      background-color: var(--gold-deep);
+      width: 26px;
+      background: var(--gold-deep);
     }
 
-    /* Separate Highlights Video Carousel */
-    .video-frame-shell {
-      margin-top: 20px;
-      padding: 16px;
-      border-radius: 20px;
-      background-color: var(--bg-cream);
-      border: 1px solid var(--gold-border);
+    /* =====================================================================
+       DEDICATED HIGHLIGHTS VIDEO CAROUSEL (SPACIOUS MARGINS)
+       ===================================================================== */
+    .video-carousel-shell {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-soft);
     }
 
     @media (min-width: 640px) {
-      .video-frame-shell {
-        padding: 24px;
+      .video-carousel-shell {
+        padding: 26px;
       }
     }
 
     .video-stage {
       position: relative;
-      width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 16px;
+      width: 100%;
+      border-radius: var(--radius-md);
       overflow: hidden;
-      background-color: #1e1e1e;
-      border: 1px solid var(--gold-border);
+      background: #1A1713;
+      border: 1px solid var(--gold-soft);
     }
 
     .video-slide {
       display: none;
       width: 100%;
       height: 100%;
+      position: relative;
     }
 
     .video-slide.is-active {
@@ -822,66 +934,100 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      background: #1A1713;
     }
 
     .video-fallback-panel {
-      width: 100%;
-      height: 100%;
-      display: flex;
+      display: none;
+      position: absolute;
+      inset: 0;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      gap: 10px;
       padding: 24px;
-      background: linear-gradient(135deg, #27241f 0%, #181613 100%);
+      text-align: center;
+      background: linear-gradient(135deg, #241F19 0%, #3A3124 100%);
       color: var(--bg-white);
     }
 
-    .video-meta-strip {
-      margin-top: 16px;
+    .video-fallback-panel.is-visible {
+      display: flex;
+    }
+
+    .video-meta-bar {
       display: flex;
       flex-direction: column;
       gap: 14px;
+      margin-top: 18px;
     }
 
     @media (min-width: 768px) {
-      .video-meta-strip {
+      .video-meta-bar {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
       }
     }
 
-    .chapter-buttons {
+    .video-slide-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+    }
+
+    .video-slide-caption {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .chapter-jump-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gold-soft);
+    }
+
+    .chapter-jump-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-deep);
+      margin-right: 4px;
     }
 
     .chapter-btn {
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--gold-border);
-      background-color: var(--bg-white);
+      border: 1px solid var(--gold-soft);
+      background: var(--bg-white);
       color: var(--ink-charcoal);
-      font-size: 12px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .chapter-btn:hover {
-      background-color: var(--gold-deep);
+      background: var(--gold-deep);
       border-color: var(--gold-deep);
       color: var(--bg-white);
     }
 
-    /* Services Quick-Select Grid */
+    /* =====================================================================
+       SERVICES QUICK-SELECT CARDS
+       ===================================================================== */
     .services-grid {
-      margin-top: 20px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 16px;
+      margin-top: 24px;
     }
 
     @media (min-width: 640px) {
@@ -896,68 +1042,69 @@
       }
     }
 
-    .service-card {
+    .service-card-btn {
       text-align: left;
+      width: 100%;
       padding: 20px;
-      border-radius: 18px;
-      background-color: var(--bg-cream);
-      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gold-soft);
+      background: var(--bg-white);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .service-card:hover {
-      background-color: var(--bg-white);
+    .service-card-btn:hover {
+      transform: translateY(-2px);
       border-color: var(--gold-deep);
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-card);
     }
 
     .service-kicker {
-      margin: 0;
-      font-size: 10px;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold-deep);
     }
 
-    .service-name {
+    .service-title {
       margin: 6px 0 6px;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 24px;
-      font-weight: 600;
+      font-size: 1.2rem;
+      font-weight: 700;
       color: var(--ink-charcoal);
     }
 
-    .service-desc {
+    .service-copy {
       margin: 0;
-      font-size: 13px;
+      font-size: 0.88rem;
       color: var(--ink-muted);
     }
 
-    /* Inquiry Builder */
-    .inquiry-grid {
-      margin-top: 24px;
+    /* =====================================================================
+       FACEBOOK BOOKING INQUIRY BUILDER
+       ===================================================================== */
+    .inquiry-layout {
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
+      margin-top: 24px;
       align-items: start;
     }
 
     @media (min-width: 1024px) {
-      .inquiry-grid {
-        grid-template-columns: 7fr 5fr;
+      .inquiry-layout {
+        grid-template-columns: 1.2fr 0.95fr;
       }
     }
 
-    .form-row-2 {
+    .form-grid-2 {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
     }
 
     @media (min-width: 640px) {
-      .form-row-2 {
+      .form-grid-2 {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -969,65 +1116,91 @@
     .field-label {
       display: block;
       margin-bottom: 6px;
-      font-size: 11px;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-charcoal);
     }
 
-    .field-control {
+    .field-input {
       width: 100%;
       padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--gold-border);
-      background-color: var(--bg-cream);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gold-soft);
+      background: var(--bg-cream);
       color: var(--ink-charcoal);
-      font-size: 14px;
+      font-size: 0.92rem;
     }
 
-    .field-control:focus {
+    .field-input:focus {
       outline: none;
-      background-color: var(--bg-white);
+      background: var(--bg-white);
       border-color: var(--gold-deep);
     }
 
-    .preview-box {
-      padding: 20px;
-      border-radius: 18px;
-      background-color: var(--bg-cream);
-      border: 1px solid var(--gold-border);
-    }
-
-    .preview-pre {
-      margin: 12px 0 0;
-      padding: 16px;
-      border-radius: 14px;
-      background-color: var(--bg-white);
-      border: 1px solid var(--gold-border);
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--ink-charcoal);
-      white-space: pre-wrap;
-      word-break: break-word;
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
     }
 
     .status-text {
-      margin-top: 10px;
       min-height: 20px;
-      font-size: 12px;
+      margin: 10px 0 0;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--gold-deep);
     }
 
-    /* Footer */
+    .preview-box {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-soft);
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preview-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-white);
+      border: 1px solid var(--gold-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .preview-pre {
+      margin: 0;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-white);
+      border: 1px solid var(--gold-soft);
+      color: var(--ink-charcoal);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* =====================================================================
+       FOOTER WITH ./logo_2.jpg
+       ===================================================================== */
     .site-footer {
       margin-top: 32px;
-      background-color: var(--bg-white);
-      border-top: 1px solid var(--gold-border);
+      background: var(--bg-white);
+      border-top: 1px solid var(--gold-soft);
       padding-top: 28px;
-      padding-bottom: 28px;
+      padding-bottom: 32px;
     }
 
     .footer-inner {
@@ -1047,9 +1220,8 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 16px;
-      font-size: 13px;
+      font-size: 0.85rem;
       color: var(--ink-muted);
     }
 
@@ -1059,37 +1231,67 @@
   </style>
 </head>
 <body>
-  <!-- Sticky Top Navigation Bar -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-link" aria-label="Michael Angelo Visuals Home">
-        <span class="brand-logo-box">
+  <!-- Pop-Up Logo Intro Splash Screen -->
+  <div id="logoSplash" role="dialog" aria-modal="true" aria-label="Michael Angelo Visuals Intro">
+    <div class="splash-card">
+      <div class="splash-ring">
+        <div class="splash-logo-wrap">
           <img
-            id="topLogoImg"
+            id="splashLogoImg"
             src="./logo_2.jpg"
             alt="Michael Angelo Visuals Logo"
+            class="splash-logo-img"
+          />
+          <!-- Geometric M/V Monogram SVG Fallback -->
+          <svg
+            id="splashLogoFallback"
+            style="display:none;width:54px;height:54px;"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M10 48V16L32 36L54 16V48" stroke="#1E1E1E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M20 44L32 54L44 44" stroke="#B08D42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+      <p class="splash-sub">Photography &amp; Visual Storytelling</p>
+      <h2 class="splash-title">Michael Angelo Visuals</h2>
+    </div>
+    <button id="skipSplashBtn" type="button" class="splash-skip-btn">
+      Enter Site →
+    </button>
+  </div>
+
+  <!-- Sticky Top Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand-link">
+        <span class="brand-logo-box">
+          <img
+            id="navLogoImg"
+            src="./logo_2.jpg"
+            alt="Michael Angelo Visuals"
             class="brand-logo-img"
           />
           <svg
-            id="topLogoFallback"
-            style="display:none;width:28px;height:28px;"
-            viewBox="0 0 48 48"
+            id="navLogoFallback"
+            style="display:none;width:24px;height:24px;"
+            viewBox="0 0 64 64"
             fill="none"
-            xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
-            <polygon points="24,4 44,24 24,44 4,24" stroke="#B08D42" stroke-width="2.5" />
-            <path d="M13 30V18L24 27L35 18V30" stroke="#1E1E1E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M19 31L24 37L29 31" stroke="#B08D42" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M10 48V16L32 36L54 16V48" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 45L32 54L42 45" stroke="#B08D42" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
-        <span class="brand-text-wrap">
-          <span class="brand-title">Michael Angelo Visuals</span>
-          <span class="brand-sub">Photography &amp; Visual Storytelling</span>
+        <span class="brand-text-group">
+          <span class="brand-name">Michael Angelo Visuals</span>
+          <span class="brand-tagline">Photography &amp; Visual Storytelling</span>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Main Navigation">
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="#profile">Profile</a>
         <a href="#photo-carousel">Photos</a>
         <a href="#video-carousel">Highlights</a>
@@ -1097,652 +1299,648 @@
         <a href="#inquiry">Inquiry</a>
       </nav>
 
-      <a href="#inquiry" class="btn-gold">Book Inquiry</a>
+      <a href="#inquiry" class="btn-primary">Book Inquiry</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <img
-        id="heroBgPrimary"
-        src="./bg.jpg"
-        alt="Michael Angelo Visuals Hero Backdrop"
-        class="hero-bg-img"
-      />
-      <img
-        id="heroBgSecondary"
-        src="./bg_4.jpg"
-        alt=""
-        class="hero-bg-img"
-        style="display:none;"
-      />
-      <div class="hero-overlay"></div>
+    <!-- Hero Section with ./bg.jpg (fallback to ./bg_4.jpg and warm cream gradient) -->
+    <section class="hero-section" aria-label="Hero showcase">
+      <div id="heroBgLayer" class="hero-bg-layer"></div>
+      <div class="hero-scrim"></div>
 
-      <div class="container hero-grid">
+      <div class="container hero-content">
         <div>
           <span class="eyebrow-badge">
             <span class="eyebrow-dot"></span>
-            Photography &amp; Visual Storytelling
+            Michael Angelo Visuals
           </span>
+
           <h1 class="hero-title">
-            Warm frames &amp; <em>timeless</em> visual stories.
+            Timeless frames &amp; <span class="hero-title-accent">intentional</span> visual stories.
           </h1>
-          <p class="hero-desc">
-            <strong>Michael Angelo Visuals</strong> documents baptisms, company events, birthdays, debuts, and
-            intimate milestones with clean light, natural direction, and a quick inquiry builder ready for Facebook.
+
+          <p class="hero-lead">
+            Clean, heartfelt photography and highlight films for baptisms, company events, birthdays, debuts, and
+            intimate milestones—paired with an instant inquiry builder formatted for Facebook.
           </p>
+
           <div class="hero-actions">
-            <a href="#inquiry" class="btn-dark">Start Facebook Inquiry</a>
+            <a href="#inquiry" class="btn-primary">Create Booking Inquiry</a>
             <a
               href="https://www.facebook.com/michaelangelovisuals"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-outline"
+              class="btn-secondary"
             >
-              Open Facebook Page ↗
+              Facebook Page ↗
             </a>
           </div>
         </div>
 
-        <aside class="hero-snapshot" aria-label="Studio Highlights">
-          <p class="snapshot-label">Studio Snapshot</p>
-          <div class="snapshot-item">
-            <p class="snapshot-item-title">Events &amp; Milestones</p>
-            <p class="snapshot-item-sub">Baptisms, company galas, kiddie birthdays, and 18th debuts.</p>
-          </div>
-          <div class="snapshot-item">
-            <p class="snapshot-item-title">Photo &amp; Highlight Reels</p>
-            <p class="snapshot-item-sub">Curated event galleries paired with chapter-ready highlight videos.</p>
-          </div>
-          <div class="snapshot-item">
-            <p class="snapshot-item-title">One-Click Facebook Handoff</p>
-            <p class="snapshot-item-sub">Format your event details once, copy to clipboard, and paste in chat.</p>
-          </div>
+        <aside class="hero-panel" aria-label="Studio highlights">
+          <h2 class="hero-panel-heading">Studio Highlights</h2>
+          <ul class="hero-panel-list">
+            <li class="hero-panel-item">
+              <div class="hero-panel-title">Milestone &amp; Celebration Coverage</div>
+              <div class="hero-panel-desc">Baptisms, debuts, birthdays, and family gatherings captured naturally.</div>
+            </li>
+            <li class="hero-panel-item">
+              <div class="hero-panel-title">Corporate &amp; Company Events</div>
+              <div class="hero-panel-desc">Program flow, team portraits, awards nights, and event atmosphere.</div>
+            </li>
+            <li class="hero-panel-item">
+              <div class="hero-panel-title">Highlight Reels &amp; Instant Inquiry</div>
+              <div class="hero-panel-desc">Curated event films and one-click copy text for Facebook Messenger.</div>
+            </li>
+          </ul>
         </aside>
       </div>
     </section>
 
-    <!-- Profile & Direct Channels -->
-    <section id="profile" class="page-section">
+    <!-- Company Profile & Direct Channels / Socials -->
+    <section id="profile" class="section-block">
       <div class="container">
         <div class="surface-card">
-          <div class="profile-top">
-            <div>
-              <p class="section-eyebrow">Company Profile</p>
-              <h2 class="section-heading">Calm, attentive visual coverage for every chapter.</h2>
-            </div>
-            <div class="profile-copy">
-              <p>
-                Michael Angelo Visuals creates warm, high-clarity photography and highlight films for families,
-                celebrants, and organizations—focusing on genuine emotion, clean composition, and seamless event flow.
-              </p>
-              <p>
-                Connect directly via Facebook, Instagram, email, or phone/SMS/Viber to check availability and reserve
-                your date.
-              </p>
-            </div>
-          </div>
+          <p class="section-eyebrow">Company Profile &amp; Direct Channels</p>
+          <h2 class="section-heading">Calm, attentive storytelling for every celebration.</h2>
+          <p class="section-subtext">
+            Michael Angelo Visuals documents genuine emotion, clean compositions, and key moments so you can stay
+            present with your guests. Copy any contact detail or jump straight to our official channels.
+          </p>
 
-          <div style="margin-top: 24px;">
-            <p class="section-eyebrow">Direct Channels &amp; Socials</p>
-            <div class="channels-grid">
-              <!-- Facebook -->
-              <div class="channel-card">
-                <a
-                  href="https://www.facebook.com/michaelangelovisuals"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="channel-left"
-                >
-                  <span class="app-badge badge-fb" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z" />
-                    </svg>
-                  </span>
-                  <span class="channel-meta">
-                    <span class="channel-label">Facebook</span>
-                    <span class="channel-value">facebook.com/michaelangelovisuals</span>
-                  </span>
-                </a>
-                <div class="channel-actions">
-                  <button
-                    type="button"
-                    class="mini-copy-btn"
-                    data-copy-text="https://www.facebook.com/michaelangelovisuals"
-                  >
-                    Copy
-                  </button>
-                </div>
-              </div>
-
-              <!-- IG Tender Archive MAV -->
-              <div class="channel-card">
-                <a
-                  href="https://www.instagram.com/tenderarchive.mav"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="channel-left"
-                >
-                  <span class="app-badge badge-ig" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="3" y="3" width="18" height="18" rx="5" />
-                      <circle cx="12" cy="12" r="4" />
-                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                    </svg>
-                  </span>
-                  <span class="channel-meta">
-                    <span class="channel-label">Instagram · Archive</span>
-                    <span class="channel-value">@tenderarchive.mav</span>
-                  </span>
-                </a>
-                <div class="channel-actions">
-                  <button type="button" class="mini-copy-btn" data-copy-text="@tenderarchive.mav">Copy</button>
-                </div>
-              </div>
-
-              <!-- IG Personal -->
-              <div class="channel-card">
-                <a
-                  href="https://www.instagram.com/_michael.anjelo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="channel-left"
-                >
-                  <span class="app-badge badge-ig" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="3" y="3" width="18" height="18" rx="5" />
-                      <circle cx="12" cy="12" r="4" />
-                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                    </svg>
-                  </span>
-                  <span class="channel-meta">
-                    <span class="channel-label">Instagram · Personal</span>
-                    <span class="channel-value">@_michael.anjelo</span>
-                  </span>
-                </a>
-                <div class="channel-actions">
-                  <button type="button" class="mini-copy-btn" data-copy-text="@_michael.anjelo">Copy</button>
-                </div>
-              </div>
-
-              <!-- Email -->
-              <div class="channel-card">
-                <a href="mailto:michaelangelovisualss@gmail.com" class="channel-left">
-                  <span class="app-badge badge-mail" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <path d="m3 7 9 6 9-6" />
-                    </svg>
-                  </span>
-                  <span class="channel-meta">
-                    <span class="channel-label">Email</span>
-                    <span class="channel-value">michaelangelovisualss@gmail.com</span>
-                  </span>
-                </a>
-                <div class="channel-actions">
-                  <button
-                    type="button"
-                    class="mini-copy-btn"
-                    data-copy-text="michaelangelovisualss@gmail.com"
-                  >
-                    Copy
-                  </button>
-                </div>
-              </div>
-
-              <!-- Phone / SMS / Viber -->
-              <div class="channel-card" style="grid-column: 1 / -1;">
-                <a href="tel:+639694527427" class="channel-left">
-                  <span class="app-badge badge-phone" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                  </span>
-                  <span class="channel-meta">
-                    <span class="channel-label">Phone / SMS / Viber</span>
-                    <span class="channel-value">0969 452 7427</span>
-                  </span>
-                </a>
-                <div class="channel-actions">
-                  <button type="button" class="mini-copy-btn" data-copy-text="0969 452 7427">Copy</button>
-                </div>
+          <div class="channels-grid">
+            <!-- Facebook -->
+            <div class="channel-card">
+              <a
+                href="https://www.facebook.com/michaelangelovisuals"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-left"
+              >
+                <span class="app-badge badge-fb" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z" />
+                  </svg>
+                </span>
+                <span class="channel-meta">
+                  <span class="channel-label">Facebook</span>
+                  <span class="channel-value">facebook.com/michaelangelovisuals</span>
+                </span>
+              </a>
+              <div class="channel-actions">
+                <button type="button" data-copy-value="https://www.facebook.com/michaelangelovisuals" class="mini-copy-btn">
+                  Copy
+                </button>
               </div>
             </div>
-            <p id="channelCopyFeedback" class="status-text" role="status"></p>
+
+            <!-- Instagram @tenderarchive.mav -->
+            <div class="channel-card">
+              <a
+                href="https://www.instagram.com/tenderarchive.mav"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-left"
+              >
+                <span class="app-badge badge-ig1" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span class="channel-meta">
+                  <span class="channel-label">Instagram Archive</span>
+                  <span class="channel-value">@tenderarchive.mav</span>
+                </span>
+              </a>
+              <div class="channel-actions">
+                <button type="button" data-copy-value="@tenderarchive.mav" class="mini-copy-btn">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- Instagram @_michael.anjelo -->
+            <div class="channel-card">
+              <a
+                href="https://www.instagram.com/_michael.anjelo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-left"
+              >
+                <span class="app-badge badge-ig2" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span class="channel-meta">
+                  <span class="channel-label">Instagram Personal</span>
+                  <span class="channel-value">@_michael.anjelo</span>
+                </span>
+              </a>
+              <div class="channel-actions">
+                <button type="button" data-copy-value="@_michael.anjelo" class="mini-copy-btn">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="channel-card">
+              <a href="mailto:michaelangelovisualss@gmail.com" class="channel-left">
+                <span class="app-badge badge-mail" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                </span>
+                <span class="channel-meta">
+                  <span class="channel-label">Email</span>
+                  <span class="channel-value">michaelangelovisualss@gmail.com</span>
+                </span>
+              </a>
+              <div class="channel-actions">
+                <button type="button" data-copy-value="michaelangelovisualss@gmail.com" class="mini-copy-btn">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- Phone / SMS / Viber -->
+            <div class="channel-card">
+              <a href="tel:+639694527427" class="channel-left">
+                <span class="app-badge badge-phone" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <span class="channel-meta">
+                  <span class="channel-label">Phone / SMS / Viber</span>
+                  <span class="channel-value">0969 452 7427</span>
+                </span>
+              </a>
+              <div class="channel-actions">
+                <button type="button" data-copy-value="0969 452 7427" class="mini-copy-btn">
+                  Copy
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Event Photo Carousel -->
-    <section id="photo-carousel" class="page-section">
+    <!-- Event Photo Carousel (Baptism, Company Event, Birthday Event, Debut Event) -->
+    <section id="photo-carousel" class="section-block">
       <div class="container">
         <div class="surface-card">
-          <div class="carousel-header">
+          <div class="carousel-top-row">
             <div>
               <p class="section-eyebrow">Event Photo Carousel</p>
-              <h2 class="section-heading">Baptism, Company, Birthday &amp; Debut</h2>
+              <h2 class="section-heading">Curated Frames by Event Type</h2>
             </div>
 
-            <div class="filter-row" role="group" aria-label="Filter Event Photos">
-              <button type="button" class="filter-pill is-active" data-photo-filter="all">All</button>
-              <button type="button" class="filter-pill" data-photo-filter="baptism">Baptism</button>
-              <button type="button" class="filter-pill" data-photo-filter="company">Company Event</button>
-              <button type="button" class="filter-pill" data-photo-filter="birthday">Birthday Event</button>
-              <button type="button" class="filter-pill" data-photo-filter="debut">Debut Event</button>
+            <div class="filter-bar" role="group" aria-label="Filter photo carousel by event">
+              <button type="button" data-photo-filter="all" class="filter-btn is-active" aria-pressed="true">All Events</button>
+              <button type="button" data-photo-filter="baptism" class="filter-btn" aria-pressed="false">Baptism</button>
+              <button type="button" data-photo-filter="company event" class="filter-btn" aria-pressed="false">Company Event</button>
+              <button type="button" data-photo-filter="birthday event" class="filter-btn" aria-pressed="false">Birthday Event</button>
+              <button type="button" data-photo-filter="debut event" class="filter-btn" aria-pressed="false">Debut Event</button>
             </div>
           </div>
 
           <div id="photoStage" class="photo-stage" aria-live="polite">
-            <!-- Baptism ./1.jpg - ./3.jpg -->
-            <article class="photo-slide is-active" data-category="baptism">
-              <img src="./1.jpg" alt="Baptism celebration family frame 01" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Baptism · ./1.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Baptism Blessing &amp; Joy</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Outdoor family portrait celebrating a little one's baptism.</p>
+            <!-- Baptism: ./1.jpg – ./3.jpg -->
+            <article class="photo-slide is-active" data-event="baptism">
+              <img src="./1.jpg" alt="Baptism outdoor family lift moment" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Baptism · ./1.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Joyful Baptism Blessing</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Outdoor family moments celebrating a little one's baptism day.</p>
               </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Baptism</span>
-                <h3 class="photo-caption-title">Baptism Blessing &amp; Joy</h3>
-                <p class="photo-caption-sub">Warm family portraits from a cherished baptism day.</p>
-              </div>
-            </article>
-
-            <article class="photo-slide" data-category="baptism">
-              <img src="./2.jpg" alt="Baptism portrait with parents and baby 02" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Baptism · ./2.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Side-by-Side Milestone Portrait</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Clean, natural-light framing for parents and baby.</p>
-              </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Baptism</span>
-                <h3 class="photo-caption-title">Side-by-Side Milestone Portrait</h3>
-                <p class="photo-caption-sub">Natural expressions and soft daylight keepsakes.</p>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Baptism</span>
+                  <h3 class="slide-heading">Joyful Baptism Blessing</h3>
+                  <p class="slide-desc">Natural, unhurried family portraits on baptism day.</p>
+                </div>
               </div>
             </article>
 
-            <article class="photo-slide" data-category="baptism">
-              <img src="./3.jpg" alt="Baptism family courtyard portrait 03" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Baptism · ./3.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Courtyard Celebration Frame</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Serene post-ceremony family portrait by the arch.</p>
+            <article class="photo-slide" data-event="baptism">
+              <img src="./2.jpg" alt="Baptism portrait with parents and baby" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Baptism · ./2.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Intimate Family Keepsake</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Clean editorial framing for parents and their newly baptized child.</p>
               </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Baptism</span>
-                <h3 class="photo-caption-title">Courtyard Celebration Frame</h3>
-                <p class="photo-caption-sub">Timeless ceremony memories captured with care.</p>
-              </div>
-            </article>
-
-            <!-- Company Event ./4.jpg - ./7.jpg -->
-            <article class="photo-slide" data-category="company">
-              <img src="./4.jpg" alt="Company event stage and lighting 04" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Company Event · ./4.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Main Stage &amp; Gala Lighting</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Corporate program coverage and wide stage visuals.</p>
-              </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Company Event</span>
-                <h3 class="photo-caption-title">Main Stage &amp; Gala Lighting</h3>
-                <p class="photo-caption-sub">Full-program coverage for company nights and gatherings.</p>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Baptism</span>
+                  <h3 class="slide-heading">Intimate Family Keepsake</h3>
+                  <p class="slide-desc">Warm expressions and timeless composition for family albums.</p>
+                </div>
               </div>
             </article>
 
-            <article class="photo-slide" data-category="company">
-              <img src="./5.jpg" alt="Company team group portrait 05" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Company Event · ./5.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Team &amp; Leadership Group</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Organized group portraits celebrating teams and milestones.</p>
+            <article class="photo-slide" data-event="baptism">
+              <img src="./3.jpg" alt="Baptism family at white arched courtyard" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Baptism · ./3.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Post-Ceremony Courtyard</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Serene architectural framing after the baptism ceremony.</p>
               </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Company Event</span>
-                <h3 class="photo-caption-title">Team &amp; Leadership Group</h3>
-                <p class="photo-caption-sub">Sharp group portraits for company archives and recaps.</p>
-              </div>
-            </article>
-
-            <article class="photo-slide" data-category="company">
-              <img src="./6.jpg" alt="Company dinner styling details 06" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Company Event · ./6.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Event Table &amp; Styling Details</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Close-up editorial views of table settings and accents.</p>
-              </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Company Event</span>
-                <h3 class="photo-caption-title">Event Table &amp; Styling Details</h3>
-                <p class="photo-caption-sub">Refined detail shots highlighting event atmosphere.</p>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Baptism</span>
+                  <h3 class="slide-heading">Post-Ceremony Courtyard</h3>
+                  <p class="slide-desc">Graceful, bright frames capturing a sacred milestone.</p>
+                </div>
               </div>
             </article>
 
-            <article class="photo-slide" data-category="company">
-              <img src="./7.jpg" alt="Company awards display 07" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Company Event · ./7.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Awards &amp; Recognition</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Celebrating trophies, commendations, and team honors.</p>
+            <!-- Company Event: ./4.jpg – ./7.jpg -->
+            <article class="photo-slide" data-event="company event">
+              <img src="./4.jpg" alt="Company event stage and lighting" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Company Event · ./4.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Stage &amp; Gala Production</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Corporate stage coverage, lighting, and program highlights.</p>
               </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Company Event</span>
-                <h3 class="photo-caption-title">Awards &amp; Recognition</h3>
-                <p class="photo-caption-sub">Highlighting corporate milestones and achievements.</p>
-              </div>
-            </article>
-
-            <!-- Birthday Event ./8.jpg - ./11.jpg -->
-            <article class="photo-slide" data-category="birthday">
-              <img src="./8.jpg" alt="Lucas first birthday celebration 08" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Birthday Event · ./8.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Lucas's 1st Birthday Portrait</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Joyful birthday celebration frame with family.</p>
-              </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Birthday Event</span>
-                <h3 class="photo-caption-title">Lucas's 1st Birthday Portrait</h3>
-                <p class="photo-caption-sub">Playful, bright frames from Lucas's first birthday.</p>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Company Event</span>
+                  <h3 class="slide-heading">Stage &amp; Gala Production</h3>
+                  <p class="slide-desc">Wide stage framing and event atmosphere for company gatherings.</p>
+                </div>
               </div>
             </article>
 
-            <article class="photo-slide" data-category="birthday">
-              <img src="./9.jpg" alt="Birthday family outdoor portrait 09" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Birthday Event · ./9.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Birthday Smiles Outdoors</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Candid family moments in natural daylight.</p>
+            <article class="photo-slide" data-event="company event">
+              <img src="./5.jpg" alt="Company event team group portrait" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Company Event · ./5.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Team &amp; Leadership Portraits</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Polished group portraits celebrating teams and milestones.</p>
               </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Birthday Event</span>
-                <h3 class="photo-caption-title">Birthday Smiles Outdoors</h3>
-                <p class="photo-caption-sub">Candid warmth between parents and the birthday boy.</p>
-              </div>
-            </article>
-
-            <article class="photo-slide" data-category="birthday">
-              <img src="./10.jpg" alt="Happy Birthday Lucas cake topper 10" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Birthday Event · ./10.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Birthday Cake &amp; Topper</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Close-up detail of the celebratory birthday cake.</p>
-              </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Birthday Event</span>
-                <h3 class="photo-caption-title">Birthday Cake &amp; Topper</h3>
-                <p class="photo-caption-sub">Festive centerpiece details from the party table.</p>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Company Event</span>
+                  <h3 class="slide-heading">Team &amp; Leadership Portraits</h3>
+                  <p class="slide-desc">Organized, crisp group frames for organizations and teams.</p>
+                </div>
               </div>
             </article>
 
-            <article class="photo-slide" data-category="birthday">
-              <img src="./11.jpg" alt="Extended family birthday group photo 11" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Birthday Event · ./11.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Family Gathering Backdrop</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Extended family celebrating together at the party.</p>
+            <article class="photo-slide" data-event="company event">
+              <img src="./6.jpg" alt="Company gala dinner table details" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Company Event · ./6.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Gala Table Styling</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Editorial detail shots of dinner settings and event curation.</p>
               </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Birthday Event</span>
-                <h3 class="photo-caption-title">Family Gathering Backdrop</h3>
-                <p class="photo-caption-sub">Generations gathered for a memorable birthday toast.</p>
-              </div>
-            </article>
-
-            <!-- Debut Event ./12.jpg - ./16.jpg -->
-            <article class="photo-slide" data-category="debut">
-              <img src="./12.jpg" alt="Sasha 18th debut portrait 12" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Debut Event · ./12.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Sasha's 18th Debut Editorial</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Soft floral ambiance and luminous debutant portrait.</p>
-              </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Debut Event</span>
-                <h3 class="photo-caption-title">Sasha's 18th Debut Editorial</h3>
-                <p class="photo-caption-sub">Luminous portraits framed against floral debut styling.</p>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Company Event</span>
+                  <h3 class="slide-heading">Gala Table Styling</h3>
+                  <p class="slide-desc">Refined close-ups of table settings, print accents, and decor.</p>
+                </div>
               </div>
             </article>
 
-            <article class="photo-slide" data-category="debut">
-              <img src="./13.jpg" alt="Debutant holding red rose 13" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Debut Event · ./13.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Evening Rose &amp; Grace</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Romantic debut frame with rose accent and soft bokeh.</p>
+            <article class="photo-slide" data-event="company event">
+              <img src="./7.jpg" alt="Company awards and recognition display" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Company Event · ./7.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Awards &amp; Recognition</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Documenting trophies, commendations, and annual honors.</p>
               </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Debut Event</span>
-                <h3 class="photo-caption-title">Evening Rose &amp; Grace</h3>
-                <p class="photo-caption-sub">Soft foreground florals and expressive debut styling.</p>
-              </div>
-            </article>
-
-            <article class="photo-slide" data-category="debut">
-              <img src="./14.jpg" alt="Debut perfume and jewelry styling 14" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Debut Event · ./14.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Debut Details &amp; Accents</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Close-up detail shot of jewelry, florals, and fragrance.</p>
-              </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Debut Event</span>
-                <h3 class="photo-caption-title">Debut Details &amp; Accents</h3>
-                <p class="photo-caption-sub">Moody, rich color details from preparation and styling.</p>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Company Event</span>
+                  <h3 class="slide-heading">Awards &amp; Recognition</h3>
+                  <p class="slide-desc">Celebrating achievement, commendation, and company nights.</p>
+                </div>
               </div>
             </article>
 
-            <article class="photo-slide" data-category="debut">
-              <img src="./15.jpg" alt="Debutant seated on floral stage couch 15" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Debut Event · ./15.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Stage &amp; Floral Backdrop</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Celebratory debut stage portrait with full floral arch.</p>
+            <!-- Birthday Event: ./8.jpg – ./11.jpg -->
+            <article class="photo-slide" data-event="birthday event">
+              <img src="./8.jpg" alt="First birthday celebration family portrait" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Birthday Event · ./8.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">First Birthday Milestone</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Celebrating a first birthday with warm family portraits.</p>
               </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Debut Event</span>
-                <h3 class="photo-caption-title">Stage &amp; Floral Backdrop</h3>
-                <p class="photo-caption-sub">Radiant debut celebration on the main stage.</p>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Birthday Event</span>
+                  <h3 class="slide-heading">First Birthday Milestone</h3>
+                  <p class="slide-desc">Joyful portraits marking a special first year celebration.</p>
+                </div>
               </div>
             </article>
 
-            <article class="photo-slide" data-category="debut">
-              <img src="./16.jpg" alt="Debut gown portrait 16" class="photo-img" />
-              <div class="photo-fallback" style="display:none;">
-                <span class="photo-tag">Debut Event · ./16.jpg</span>
-                <h3 class="font-editorial" style="font-size:30px;margin:0;">Eighteenth Milestone Gown</h3>
-                <p style="margin:6px 0 0;font-size:14px;color:#575046;">Full gown silhouette and centerpiece debut portrait.</p>
+            <article class="photo-slide" data-event="birthday event">
+              <img src="./9.jpg" alt="Birthday boy with parents outdoors" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Birthday Event · ./9.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Birthday Smiles &amp; Warmth</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Candid outdoor birthday moments filled with affection.</p>
               </div>
-              <div class="photo-caption-bar">
-                <span class="photo-tag">Debut Event</span>
-                <h3 class="photo-caption-title">Eighteenth Milestone Gown</h3>
-                <p class="photo-caption-sub">Classic full-length portrait marking eighteen years.</p>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Birthday Event</span>
+                  <h3 class="slide-heading">Birthday Smiles &amp; Warmth</h3>
+                  <p class="slide-desc">Lighthearted candid moments from birthday festivities.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="photo-slide" data-event="birthday event">
+              <img src="./10.jpg" alt="Birthday cake topper close-up" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Birthday Event · ./10.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Cake &amp; Party Details</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Close-up details of birthday treats and celebration styling.</p>
+              </div>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Birthday Event</span>
+                  <h3 class="slide-heading">Cake &amp; Party Details</h3>
+                  <p class="slide-desc">Crisp detail frames of celebratory centerpieces and sweets.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="photo-slide" data-event="birthday event">
+              <img src="./11.jpg" alt="Family group photo at birthday backdrop" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Birthday Event · ./11.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Family Gathering Backdrop</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Full-family group frames gathered for birthday celebrations.</p>
+              </div>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Birthday Event</span>
+                  <h3 class="slide-heading">Family Gathering Backdrop</h3>
+                  <p class="slide-desc">Extended family and loved ones sharing the milestone.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Debut Event: ./12.jpg – ./16.jpg -->
+            <article class="photo-slide" data-event="debut event">
+              <img src="./12.jpg" alt="Debutante seated portrait surrounded by florals" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Debut Event · ./12.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Eighteenth Debut Portrait</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Soft editorial debut portrait framed with pastel florals.</p>
+              </div>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Debut Event</span>
+                  <h3 class="slide-heading">Eighteenth Debut Portrait</h3>
+                  <p class="slide-desc">Luminous portrait styling for a milestone 18th debut.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="photo-slide" data-event="debut event">
+              <img src="./13.jpg" alt="Debutante holding red rose in gown" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Debut Event · ./13.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">The Debut Rose</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Graceful debut pose with a classic rose accent.</p>
+              </div>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Debut Event</span>
+                  <h3 class="slide-heading">The Debut Rose</h3>
+                  <p class="slide-desc">Elegant gown movement and soft depth-of-field framing.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="photo-slide" data-event="debut event">
+              <img src="./14.jpg" alt="Debut perfume bottle and jewelry detail with flowers" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Debut Event · ./14.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Debut Styling &amp; Accents</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Close-up details of jewelry, fragrance, and floral accents.</p>
+              </div>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Debut Event</span>
+                  <h3 class="slide-heading">Debut Styling &amp; Accents</h3>
+                  <p class="slide-desc">Intricate preparation details before the evening program.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="photo-slide" data-event="debut event">
+              <img src="./15.jpg" alt="Debutante smiling on floral sofa backdrop" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Debut Event · ./15.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Celebration Joy on Stage</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Radiant smile on the floral debut lounge backdrop.</p>
+              </div>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Debut Event</span>
+                  <h3 class="slide-heading">Celebration Joy on Stage</h3>
+                  <p class="slide-desc">Genuine laughter amidst floral arches and warm lights.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="photo-slide" data-event="debut event">
+              <img src="./16.jpg" alt="Full-length debutante portrait in ruffled gown" class="photo-slide-img" />
+              <div class="photo-fallback" data-photo-fallback>
+                <span class="slide-tag">Debut Event · ./16.jpg</span>
+                <h3 class="slide-heading" style="color:var(--ink-charcoal);">Signature Debut Gown</h3>
+                <p class="slide-desc" style="color:var(--ink-muted);">Full-length portrait showcasing the gown and stage setup.</p>
+              </div>
+              <div class="photo-slide-overlay">
+                <div class="photo-slide-caption">
+                  <span class="slide-tag">Debut Event</span>
+                  <h3 class="slide-heading">Signature Debut Gown</h3>
+                  <p class="slide-desc">Full-length editorial frame commemorating the 18th night.</p>
+                </div>
               </div>
             </article>
           </div>
 
-          <div class="carousel-footer-bar">
+          <div class="carousel-footer-controls">
             <div class="carousel-btn-group">
-              <button type="button" id="photoPrevBtn" class="btn-outline" style="padding:8px 16px;">← Prev</button>
-              <button type="button" id="photoNextBtn" class="btn-outline" style="padding:8px 16px;">Next →</button>
-              <button type="button" id="photoAutoBtn" class="btn-outline" style="padding:8px 16px;">Pause</button>
+              <button id="photoPrevBtn" type="button" class="btn-secondary">← Prev</button>
+              <button id="photoNextBtn" type="button" class="btn-secondary">Next →</button>
+              <button id="photoAutoplayBtn" type="button" class="btn-secondary" aria-pressed="false">Pause</button>
             </div>
-            <div id="photoDots" class="dots-wrap" role="tablist" aria-label="Photo Slide Indicators"></div>
+            <div id="photoDots" class="dots-row" role="tablist" aria-label="Photo slide dots"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Separate Highlights Video Carousel -->
-    <section id="video-carousel" class="page-section">
+    <!-- Separate Highlights Video Carousel with Generous Margins -->
+    <section id="video-carousel" class="section-block">
       <div class="container">
         <div class="surface-card">
-          <div class="carousel-header">
-            <div>
-              <p class="section-eyebrow">Highlights Video Carousel</p>
-              <h2 class="section-heading">Event Highlight Reels</h2>
-            </div>
+          <p class="section-eyebrow">Highlights Video Carousel</p>
+          <h2 class="section-heading">Event Highlight Reels</h2>
 
-            <div class="carousel-btn-group">
-              <button type="button" id="videoPrevBtn" class="btn-outline" style="padding:9px 16px;">← Prev Reel</button>
-              <button type="button" id="videoNextBtn" class="btn-outline" style="padding:9px 16px;">Next Reel →</button>
-            </div>
-          </div>
-
-          <div class="video-frame-shell">
-            <div id="videoStage" class="video-stage">
-              <!-- Video Slide 1: ./video_1.mp4 -->
+          <div class="video-carousel-shell">
+            <div class="video-stage" aria-live="polite">
+              <!-- Video Slide 1: ./video_1.mp4 (Birthday Highlight) -->
               <div class="video-slide is-active" data-video-index="0">
                 <video
                   id="highlightVideo0"
                   src="./video_1.mp4"
-                  poster="./8.jpg"
                   controls
                   playsinline
                   preload="metadata"
                   class="video-el"
                 ></video>
-                <div class="video-fallback-panel" style="display:none;">
-                  <span class="photo-tag">Highlight Reel · ./video_1.mp4</span>
-                  <h3 class="font-editorial" style="font-size:30px;margin:8px 0 6px;">
-                    Lucas's 1st Birthday Celebration — 04:19
-                  </h3>
-                  <p style="margin:0;max-width:460px;font-size:13px;color:rgba(255,255,255,0.82);">
-                    Place <code>./video_1.mp4</code> alongside this HTML file to play the full 04:19 birthday highlight reel.
+                <div class="video-fallback-panel" data-video-fallback>
+                  <span class="slide-tag">Birthday Highlight · ./video_1.mp4</span>
+                  <h3 class="slide-heading">Lucas's 1st Birthday Highlight Reel</h3>
+                  <p class="slide-desc" style="max-width:440px;">
+                    Video preview unavailable in this preview environment. Place <strong>./video_1.mp4</strong> alongside
+                    <code>index.html</code> to play locally.
                   </p>
                 </div>
               </div>
 
-              <!-- Video Slide 2: ./video1.mp4 -->
+              <!-- Video Slide 2: ./video1.mp4 (Debut Highlight) -->
               <div class="video-slide" data-video-index="1">
                 <video
                   id="highlightVideo1"
                   src="./video1.mp4"
-                  poster="./12.jpg"
                   controls
                   playsinline
                   preload="metadata"
                   class="video-el"
                 ></video>
-                <div class="video-fallback-panel" style="display:none;">
-                  <span class="photo-tag">Debut Reel · ./video1.mp4</span>
-                  <h3 class="font-editorial" style="font-size:30px;margin:8px 0 6px;">
-                    Sasha's 18th Debut Highlight Reel — 04:50
-                  </h3>
-                  <p style="margin:0;max-width:460px;font-size:13px;color:rgba(255,255,255,0.82);">
-                    Place <code>./video1.mp4</code> alongside this HTML file to play the full 04:50 debut highlight reel.
+                <div class="video-fallback-panel" data-video-fallback>
+                  <span class="slide-tag">Debut Event · ./video1.mp4</span>
+                  <h3 class="slide-heading">Sasha's 18th Debut Highlight Reel</h3>
+                  <p class="slide-desc" style="max-width:440px;">
+                    Video preview unavailable in this preview environment. Place <strong>./video1.mp4</strong> alongside
+                    <code>index.html</code> to play locally.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div class="video-meta-strip">
+            <div class="video-meta-bar">
               <div>
-                <p id="videoTitleDisplay" style="margin:0;font-size:16px;font-weight:700;color:var(--ink-charcoal);">
-                  Lucas's 1st Birthday Celebration — 04:19
-                </p>
-                <p id="videoSubtitleDisplay" style="margin:2px 0 0;font-size:13px;color:var(--ink-muted);">
-                  Jump to a highlight moment or switch reels.
-                </p>
+                <h3 id="activeVideoTitle" class="video-slide-title">Lucas's 1st Birthday Celebration (04:19)</h3>
+                <p id="activeVideoCaption" class="video-slide-caption">Birthday Event Highlight · ./video_1.mp4</p>
               </div>
 
-              <div id="videoChapterButtons" class="chapter-buttons" aria-label="Timestamp Jump Buttons"></div>
+              <div class="carousel-btn-group">
+                <button id="videoPrevBtn" type="button" class="btn-secondary">← Prev Reel</button>
+                <button id="videoNextBtn" type="button" class="btn-secondary">Next Reel →</button>
+              </div>
+            </div>
+
+            <!-- Timestamp Jump Buttons for Active Reel -->
+            <div id="videoChapterBar" class="chapter-jump-row" aria-label="Jump to video timestamp">
+              <span class="chapter-jump-label">Jump to:</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services & Packages Quick-Select -->
-    <section id="services" class="page-section">
+    <!-- Services Quick-Select Section -->
+    <section id="services" class="section-block">
       <div class="container">
         <div class="surface-card">
-          <p class="section-eyebrow">Services &amp; Packages</p>
-          <h2 class="section-heading">Choose a coverage type to pre-fill your inquiry</h2>
+          <p class="section-eyebrow">Services</p>
+          <h2 class="section-heading">Select a Service to Pre-Fill Inquiry</h2>
+          <p class="section-subtext">
+            Tap any card below to select that event or session type in the Facebook Booking Inquiry builder.
+          </p>
 
           <div class="services-grid">
-            <button type="button" class="service-card" data-prefill-event="Baptism">
-              <p class="service-kicker">Milestone</p>
-              <h3 class="service-name">Baptism</h3>
-              <p class="service-desc">Ceremony coverage, family portraits, and celebration highlights.</p>
+            <button type="button" data-select-event="Baptism" class="service-card-btn">
+              <span class="service-kicker">Milestone</span>
+              <h3 class="service-title">Baptism</h3>
+              <p class="service-copy">Ceremony coverage, family portraits, and celebration highlights.</p>
             </button>
 
-            <button type="button" class="service-card" data-prefill-event="Company Event">
-              <p class="service-kicker">Corporate</p>
-              <h3 class="service-name">Company Event</h3>
-              <p class="service-desc">Gala evenings, team portraits, award moments, and stage coverage.</p>
+            <button type="button" data-select-event="Company Event" class="service-card-btn">
+              <span class="service-kicker">Corporate</span>
+              <h3 class="service-title">Company Event</h3>
+              <p class="service-copy">Gala dinners, team group portraits, awards, and program flow.</p>
             </button>
 
-            <button type="button" class="service-card" data-prefill-event="Birthday Event">
-              <p class="service-kicker">Celebration</p>
-              <h3 class="service-name">Birthday Event</h3>
-              <p class="service-desc">Kiddie parties, first birthdays, and milestone family gatherings.</p>
+            <button type="button" data-select-event="Birthday Event" class="service-card-btn">
+              <span class="service-kicker">Celebration</span>
+              <h3 class="service-title">Birthday Event</h3>
+              <p class="service-copy">Kiddie parties, milestone birthdays, and family gatherings.</p>
             </button>
 
-            <button type="button" class="service-card" data-prefill-event="Debut Event">
-              <p class="service-kicker">Eighteenth</p>
-              <h3 class="service-name">Debut Event</h3>
-              <p class="service-desc">Preparation details, debutant portraits, program moments, and reels.</p>
+            <button type="button" data-select-event="Debut Event" class="service-card-btn">
+              <span class="service-kicker">Eighteenth</span>
+              <h3 class="service-title">Debut Event</h3>
+              <p class="service-copy">Debutante portraits, program moments, and highlight film.</p>
             </button>
 
-            <button type="button" class="service-card" data-prefill-event="Family & Solo Portraits">
-              <p class="service-kicker">Sessions</p>
-              <h3 class="service-name">Family &amp; Solo Portraits</h3>
-              <p class="service-desc">Guided outdoor, studio, or home sessions with natural warmth.</p>
+            <button type="button" data-select-event="Family & Solo Portraits" class="service-card-btn">
+              <span class="service-kicker">Sessions</span>
+              <h3 class="service-title">Family &amp; Solo Portraits</h3>
+              <p class="service-copy">Relaxed portrait sessions at home, outdoors, or on location.</p>
             </button>
 
-            <button type="button" class="service-card" data-prefill-event="Intimate Celebration">
-              <p class="service-kicker">Gatherings</p>
-              <h3 class="service-name">Intimate Celebration</h3>
-              <p class="service-desc">Anniversaries, gender reveals, and close-knit occasions.</p>
+            <button type="button" data-select-event="Intimate Celebration" class="service-card-btn">
+              <span class="service-kicker">Gatherings</span>
+              <h3 class="service-title">Intimate Celebration</h3>
+              <p class="service-copy">Anniversaries, gender reveals, and close-knit milestones.</p>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Facebook Booking Inquiry Builder -->
-    <section id="inquiry" class="page-section">
+    <!-- Live Facebook Booking Inquiry Builder -->
+    <section id="inquiry" class="section-block">
       <div class="container">
         <div class="surface-card">
-          <p class="section-eyebrow">Facebook Booking Inquiry</p>
-          <h2 class="section-heading">Format your inquiry, copy it, and paste to Facebook</h2>
-          <p style="margin:8px 0 0;max-width:640px;font-size:14px;color:var(--ink-muted);">
-            Fill out your event details below. The live preview updates automatically so you can copy and paste directly
-            into Facebook Messenger.
+          <p class="section-eyebrow">Booking Inquiry Builder</p>
+          <h2 class="section-heading">Copy &amp; Paste Your Inquiry to Facebook</h2>
+          <p class="section-subtext">
+            Fill out your event details to generate a clean message ready to paste into Michael Angelo Visuals on Facebook.
           </p>
 
-          <div class="inquiry-grid">
-            <form id="bookingForm" novalidate>
-              <div class="form-row-2">
+          <div class="inquiry-layout">
+            <form id="inquiryForm">
+              <div class="form-grid-2">
                 <div class="field-group">
-                  <label for="inqName" class="field-label">Your Name</label>
-                  <input id="inqName" name="inqName" type="text" class="field-control" placeholder="e.g. Camille Santos" />
+                  <label for="clientName" class="field-label">Your Name</label>
+                  <input id="clientName" type="text" placeholder="e.g. Camille Santos" class="field-input" />
                 </div>
                 <div class="field-group">
-                  <label for="inqPhone" class="field-label">Contact Number</label>
-                  <input id="inqPhone" name="inqPhone" type="tel" class="field-control" placeholder="e.g. 0969 452 7427" />
+                  <label for="clientPhone" class="field-label">Contact Number</label>
+                  <input id="clientPhone" type="tel" placeholder="e.g. 0969 452 7427" class="field-input" />
                 </div>
               </div>
 
               <div class="field-group">
-                <label for="inqLocation" class="field-label">Address / Event Location</label>
-                <input
-                  id="inqLocation"
-                  name="inqLocation"
-                  type="text"
-                  class="field-control"
-                  placeholder="e.g. Taguig, Metro Manila / Venue Name"
-                />
+                <label for="clientAddress" class="field-label">Address / Venue Location</label>
+                <input id="clientAddress" type="text" placeholder="e.g. Taguig / Church or Venue" class="field-input" />
               </div>
 
-              <div class="form-row-2">
+              <div class="form-grid-2">
                 <div class="field-group">
-                  <label for="inqEventType" class="field-label">Event / Session Type</label>
-                  <select id="inqEventType" name="inqEventType" class="field-control">
+                  <label for="eventType" class="field-label">Event / Session Type</label>
+                  <select id="eventType" class="field-input">
                     <option value="">Select event type...</option>
                     <option value="Baptism">Baptism</option>
                     <option value="Company Event">Company Event</option>
@@ -1754,36 +1952,31 @@
                 </div>
 
                 <div class="field-group">
-                  <label for="inqDate" class="field-label">Preferred Date</label>
-                  <input id="inqDate" name="inqDate" type="date" class="field-control" />
+                  <label for="eventDate" class="field-label">Preferred Date</label>
+                  <input id="eventDate" type="date" class="field-input" />
                 </div>
               </div>
 
               <div class="field-group">
-                <label for="inqNotes" class="field-label">Notes / Package Details (Optional)</label>
-                <textarea
-                  id="inqNotes"
-                  name="inqNotes"
-                  rows="3"
-                  class="field-control"
-                  placeholder="Call time, guest count, or highlight reel preferences..."
-                ></textarea>
+                <label for="clientNotes" class="field-label">Additional Notes (Optional)</label>
+                <textarea id="clientNotes" rows="3" placeholder="Call time, guest count, or package details..." class="field-input"></textarea>
               </div>
 
-              <div class="carousel-btn-group" style="margin-top:16px;">
-                <button type="submit" id="copyOpenFbBtn" class="btn-gold">Copy &amp; Open Facebook</button>
-                <button type="button" id="copyOnlyBtn" class="btn-dark">Copy Message</button>
-                <button type="button" id="clearFormBtn" class="btn-outline">Clear</button>
+              <div class="form-actions">
+                <button id="copyAndOpenFbBtn" type="submit" class="btn-primary">Copy &amp; Open Facebook</button>
+                <button id="copyMessageOnlyBtn" type="button" class="btn-secondary">Copy Message</button>
+                <button id="clearInquiryBtn" type="button" class="btn-secondary">Clear</button>
               </div>
-              <p id="inquiryFeedback" class="status-text" role="status"></p>
+
+              <p id="inquiryStatus" class="status-text" role="status"></p>
             </form>
 
             <div class="preview-box">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span class="snapshot-label" style="margin:0;">Live Facebook Preview</span>
-                <span style="font-size:11px;color:var(--ink-muted);">Ready to Paste</span>
+              <div class="preview-header">
+                <span class="section-eyebrow" style="margin:0;">Message Preview</span>
+                <span class="preview-pill">Facebook Messenger</span>
               </div>
-              <pre id="inquiryPreviewText" class="preview-pre"></pre>
+              <pre id="inquiryPreview" class="preview-pre"></pre>
             </div>
           </div>
         </div>
@@ -1791,35 +1984,33 @@
     </section>
   </main>
 
-  <!-- Footer with ./logo_2.jpg and Monogram Fallback -->
+  <!-- Footer with ./logo_2.jpg -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="brand-link">
-        <span class="brand-logo-box" style="width:36px;height:36px;border-radius:11px;">
+      <a href="#top" class="brand-link">
+        <span class="brand-logo-box">
           <img
             id="footerLogoImg"
             src="./logo_2.jpg"
-            alt="Michael Angelo Visuals Footer Logo"
+            alt="Michael Angelo Visuals"
             class="brand-logo-img"
           />
           <svg
             id="footerLogoFallback"
-            style="display:none;width:22px;height:22px;"
-            viewBox="0 0 48 48"
+            style="display:none;width:24px;height:24px;"
+            viewBox="0 0 64 64"
             fill="none"
-            xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
-            <polygon points="24,4 44,24 24,44 4,24" stroke="#B08D42" stroke-width="2.5" />
-            <path d="M13 30V18L24 27L35 18V30" stroke="#1E1E1E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M19 31L24 37L29 31" stroke="#B08D42" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M10 48V16L32 36L54 16V48" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 45L32 54L42 45" stroke="#B08D42" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
-        <span class="footer-links" style="gap:8px;">
-          <strong style="color:var(--ink-charcoal);">Michael Angelo Visuals</strong>
-          <span>· Photography &amp; Visual Storytelling</span>
+        <span class="brand-text-group">
+          <span class="brand-name">Michael Angelo Visuals</span>
+          <span class="brand-tagline">Photography &amp; Visual Storytelling</span>
         </span>
-      </div>
+      </a>
 
       <div class="footer-links">
         <a href="https://www.facebook.com/michaelangelovisuals" target="_blank" rel="noopener noreferrer">Facebook</a>
@@ -1832,256 +2023,276 @@
   </footer>
 
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      "use strict";
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
 
-      // --- Safe Clipboard Utility ---
-      function copyToClipboard(text, callback) {
-        if (!text) {
-          if (callback) callback(false);
-          return;
+      // =====================================================================
+      // 1. POP-UP LOGO INTRO SPLASH SCREEN (AUTO-DISMISS + SKIP + REDUCED MOTION)
+      // =====================================================================
+      var splashEl = document.getElementById('logoSplash');
+      var skipSplashBtn = document.getElementById('skipSplashBtn');
+      var splashDismissed = false;
+      var splashTimer = null;
+
+      function dismissSplash() {
+        if (splashDismissed || !splashEl) return;
+        splashDismissed = true;
+        if (splashTimer !== null) {
+          window.clearTimeout(splashTimer);
+          splashTimer = null;
         }
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          navigator.clipboard.writeText(text).then(
-            function () {
-              if (callback) callback(true);
-            },
-            function () {
-              fallbackCopy(text, callback);
-            }
-          );
-        } else {
-          fallbackCopy(text, callback);
-        }
-      }
-
-      function fallbackCopy(text, callback) {
-        try {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.left = "-9999px";
-          document.body.appendChild(ta);
-          ta.select();
-          ta.setSelectionRange(0, ta.value.length);
-          var ok = document.execCommand("copy");
-          document.body.removeChild(ta);
-          if (callback) callback(Boolean(ok));
-        } catch (err) {
-          if (callback) callback(false);
-        }
-      }
-
-      // --- Logo & Hero Background Fallback Handlers ---
-      function wireLogoFallback(imgId, svgId) {
-        var img = document.getElementById(imgId);
-        var svg = document.getElementById(svgId);
-        if (!img) return;
-        img.addEventListener("error", function onLogoErr() {
-          img.removeEventListener("error", onLogoErr);
-          img.style.display = "none";
-          if (svg) svg.style.display = "inline-block";
-        });
-      }
-      wireLogoFallback("topLogoImg", "topLogoFallback");
-      wireLogoFallback("footerLogoImg", "footerLogoFallback");
-
-      var heroPrimary = document.getElementById("heroBgPrimary");
-      var heroSecondary = document.getElementById("heroBgSecondary");
-      if (heroPrimary) {
-        heroPrimary.addEventListener("error", function onHeroPrimaryErr() {
-          heroPrimary.removeEventListener("error", onHeroPrimaryErr);
-          heroPrimary.style.display = "none";
-          if (heroSecondary) {
-            heroSecondary.style.display = "block";
+        splashEl.classList.add('is-hiding');
+        window.setTimeout(function () {
+          if (splashEl) {
+            splashEl.classList.add('is-gone');
           }
-        });
+        }, 460);
       }
-      if (heroSecondary) {
-        heroSecondary.addEventListener("error", function onHeroSecondaryErr() {
-          heroSecondary.removeEventListener("error", onHeroSecondaryErr);
-          heroSecondary.style.display = "none";
+
+      if (skipSplashBtn) {
+        skipSplashBtn.addEventListener('click', dismissSplash);
+      }
+
+      var prefersReducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion) {
+        dismissSplash();
+      } else {
+        splashTimer = window.setTimeout(dismissSplash, 1650);
+      }
+
+      // =====================================================================
+      // 2. LOGO FALLBACKS (./logo_2.jpg -> SVG MONOGRAM)
+      // =====================================================================
+      function attachImageFallback(imgId, fallbackId) {
+        var imgEl = document.getElementById(imgId);
+        var fbEl = document.getElementById(fallbackId);
+        if (!imgEl || !fbEl) return;
+
+        imgEl.addEventListener('error', function handleLogoError() {
+          imgEl.removeEventListener('error', handleLogoError);
+          imgEl.style.display = 'none';
+          fbEl.style.display = 'block';
         });
       }
 
-      // --- Direct Channel Copy Buttons ---
-      var channelFeedback = document.getElementById("channelCopyFeedback");
-      document.querySelectorAll("[data-copy-text]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var val = btn.getAttribute("data-copy-text") || "";
-          copyToClipboard(val, function (ok) {
-            if (channelFeedback) {
-              channelFeedback.textContent = ok
-                ? "Copied \"" + val + "\" to clipboard."
-                : "Could not copy automatically. Please copy manually.";
-            }
-          });
-        });
-      });
+      attachImageFallback('splashLogoImg', 'splashLogoFallback');
+      attachImageFallback('navLogoImg', 'navLogoFallback');
+      attachImageFallback('footerLogoImg', 'footerLogoFallback');
 
-      // --- Event Photo Carousel Controller ---
-      var photoStage = document.getElementById("photoStage");
-      var photoDotsWrap = document.getElementById("photoDots");
-      var photoPrevBtn = document.getElementById("photoPrevBtn");
-      var photoNextBtn = document.getElementById("photoNextBtn");
-      var photoAutoBtn = document.getElementById("photoAutoBtn");
-      var filterButtons = document.querySelectorAll("[data-photo-filter]");
+      // =====================================================================
+      // 3. HERO BACKGROUND (./bg.jpg -> ./bg_4.jpg -> WARM CREAM GRADIENT)
+      // =====================================================================
+      var heroBgLayer = document.getElementById('heroBgLayer');
+      if (heroBgLayer) {
+        var primaryBg = new Image();
+        primaryBg.onload = function () {
+          heroBgLayer.style.backgroundImage = 'url("./bg.jpg")';
+        };
+        primaryBg.onerror = function () {
+          var fallbackBg = new Image();
+          fallbackBg.onload = function () {
+            heroBgLayer.style.backgroundImage = 'url("./bg_4.jpg")';
+          };
+          fallbackBg.onerror = function () {
+            heroBgLayer.style.backgroundImage = 'none';
+          };
+          fallbackBg.src = './bg_4.jpg';
+        };
+        primaryBg.src = './bg.jpg';
+      }
+
+      // =====================================================================
+      // 4. EVENT PHOTO CAROUSEL WITH FILTERING, FALLBACKS & AUTOPLAY
+      // =====================================================================
+      var photoStage = document.getElementById('photoStage');
+      var photoDotsEl = document.getElementById('photoDots');
+      var photoPrevBtn = document.getElementById('photoPrevBtn');
+      var photoNextBtn = document.getElementById('photoNextBtn');
+      var photoAutoplayBtn = document.getElementById('photoAutoplayBtn');
+      var photoFilterBtns = document.querySelectorAll('[data-photo-filter]');
       var allPhotoSlides = photoStage
-        ? Array.prototype.slice.call(photoStage.querySelectorAll(".photo-slide"))
+        ? Array.prototype.slice.call(photoStage.querySelectorAll('.photo-slide'))
         : [];
 
+      var activePhotoSlides = allPhotoSlides.slice();
+      var currentPhotoIdx = 0;
+      var photoAutoplaying = !prefersReducedMotion;
+      var photoInterval = null;
+
       allPhotoSlides.forEach(function (slide) {
-        var img = slide.querySelector(".photo-img");
-        var fb = slide.querySelector(".photo-fallback");
+        var img = slide.querySelector('img');
+        var fallback = slide.querySelector('[data-photo-fallback]');
         if (img) {
-          img.addEventListener("error", function onSlideImgErr() {
-            img.removeEventListener("error", onSlideImgErr);
-            img.style.display = "none";
-            if (fb) fb.style.display = "flex";
+          img.addEventListener('error', function onPhotoErr() {
+            img.removeEventListener('error', onPhotoErr);
+            img.style.display = 'none';
+            if (fallback) {
+              fallback.classList.add('is-visible');
+            }
           });
         }
       });
 
-      var activePhotoSlides = allPhotoSlides.slice();
-      var photoIndex = 0;
-      var photoAutoplay = true;
-      var photoTimer = null;
-
       function renderPhotoDots() {
-        if (!photoDotsWrap) return;
-        photoDotsWrap.innerHTML = "";
+        if (!photoDotsEl) return;
+        photoDotsEl.innerHTML = '';
         activePhotoSlides.forEach(function (_, idx) {
-          var dot = document.createElement("button");
-          dot.type = "button";
-          dot.className = "dot-btn" + (idx === photoIndex ? " is-active" : "");
-          dot.setAttribute("aria-label", "Photo slide " + (idx + 1));
-          dot.addEventListener("click", function () {
-            goToPhotoSlide(idx);
-            resetPhotoTimer();
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'dot-btn' + (idx === currentPhotoIdx ? ' is-active' : '');
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', 'Slide ' + (idx + 1));
+          dot.setAttribute('aria-selected', idx === currentPhotoIdx ? 'true' : 'false');
+          dot.addEventListener('click', function () {
+            showPhotoSlide(idx, true);
+            restartPhotoAutoplay();
           });
-          photoDotsWrap.appendChild(dot);
+          photoDotsEl.appendChild(dot);
         });
       }
 
-      function goToPhotoSlide(idx) {
+      function showPhotoSlide(index, resetAnim) {
         if (!activePhotoSlides.length) return;
-        var total = activePhotoSlides.length;
-        photoIndex = ((idx % total) + total) % total;
+        var count = activePhotoSlides.length;
+        currentPhotoIdx = ((index % count) + count) % count;
 
-        activePhotoSlides.forEach(function (slide, i) {
-          var active = i === photoIndex;
-          slide.classList.toggle("is-active", active);
-          if (active) {
-            var media = slide.querySelector(".photo-img");
-            if (media) {
-              media.style.animation = "none";
-              void media.offsetWidth;
-              media.style.animation = "";
+        activePhotoSlides.forEach(function (slide, idx) {
+          var isCurr = idx === currentPhotoIdx;
+          slide.classList.toggle('is-active', isCurr);
+          if (isCurr && resetAnim) {
+            var img = slide.querySelector('.photo-slide-img');
+            var cap = slide.querySelector('.photo-slide-caption');
+            if (img) {
+              img.style.animation = 'none';
+              void img.offsetWidth;
+              img.style.animation = '';
+            }
+            if (cap) {
+              cap.style.animation = 'none';
+              void cap.offsetWidth;
+              cap.style.animation = '';
             }
           }
         });
 
-        if (photoDotsWrap) {
-          var dots = photoDotsWrap.querySelectorAll(".dot-btn");
-          dots.forEach(function (d, i) {
-            d.classList.toggle("is-active", i === photoIndex);
+        if (photoDotsEl) {
+          var dots = photoDotsEl.querySelectorAll('.dot-btn');
+          dots.forEach(function (d, idx) {
+            var active = idx === currentPhotoIdx;
+            d.classList.toggle('is-active', active);
+            d.setAttribute('aria-selected', active ? 'true' : 'false');
           });
         }
       }
 
-      function filterPhotoSlides(category) {
-        var cat = (category || "all").toLowerCase();
+      function applyPhotoFilter(filterVal) {
+        var norm = (filterVal || 'all').toLowerCase();
         activePhotoSlides = [];
+
         allPhotoSlides.forEach(function (slide) {
-          var slideCat = (slide.getAttribute("data-category") || "").toLowerCase();
-          var match = cat === "all" || slideCat === cat;
-          slide.classList.toggle("is-filtered-out", !match);
-          slide.classList.remove("is-active");
-          if (match) activePhotoSlides.push(slide);
+          var ev = (slide.getAttribute('data-event') || '').toLowerCase();
+          var match = norm === 'all' || ev === norm;
+          slide.classList.toggle('is-hidden-filter', !match);
+          slide.classList.remove('is-active');
+          if (match) {
+            activePhotoSlides.push(slide);
+          }
         });
 
-        filterButtons.forEach(function (btn) {
-          var btnCat = (btn.getAttribute("data-photo-filter") || "").toLowerCase();
-          btn.classList.toggle("is-active", btnCat === cat);
+        photoFilterBtns.forEach(function (btn) {
+          var bf = (btn.getAttribute('data-photo-filter') || '').toLowerCase();
+          var isSel = bf === norm;
+          btn.classList.toggle('is-active', isSel);
+          btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
         });
 
-        photoIndex = 0;
+        currentPhotoIdx = 0;
         renderPhotoDots();
-        if (activePhotoSlides.length) goToPhotoSlide(0);
-      }
-
-      function stopPhotoTimer() {
-        if (photoTimer !== null) {
-          window.clearInterval(photoTimer);
-          photoTimer = null;
+        if (activePhotoSlides.length) {
+          showPhotoSlide(0, true);
         }
       }
 
-      function startPhotoTimer() {
-        stopPhotoTimer();
-        if (!photoAutoplay || activePhotoSlides.length <= 1) return;
-        photoTimer = window.setInterval(function () {
-          goToPhotoSlide(photoIndex + 1);
-        }, 4500);
+      function stopPhotoAutoplay() {
+        if (photoInterval !== null) {
+          window.clearInterval(photoInterval);
+          photoInterval = null;
+        }
       }
 
-      function resetPhotoTimer() {
-        if (photoAutoplay) startPhotoTimer();
+      function startPhotoAutoplay() {
+        stopPhotoAutoplay();
+        if (!photoAutoplaying || activePhotoSlides.length <= 1) return;
+        photoInterval = window.setInterval(function () {
+          showPhotoSlide(currentPhotoIdx + 1, true);
+        }, 4600);
       }
 
-      filterButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          filterPhotoSlides(btn.getAttribute("data-photo-filter"));
-          resetPhotoTimer();
+      function restartPhotoAutoplay() {
+        if (photoAutoplaying) {
+          startPhotoAutoplay();
+        }
+      }
+
+      photoFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyPhotoFilter(btn.getAttribute('data-photo-filter'));
+          restartPhotoAutoplay();
         });
       });
 
       if (photoPrevBtn) {
-        photoPrevBtn.addEventListener("click", function () {
-          goToPhotoSlide(photoIndex - 1);
-          resetPhotoTimer();
+        photoPrevBtn.addEventListener('click', function () {
+          showPhotoSlide(currentPhotoIdx - 1, true);
+          restartPhotoAutoplay();
         });
       }
 
       if (photoNextBtn) {
-        photoNextBtn.addEventListener("click", function () {
-          goToPhotoSlide(photoIndex + 1);
-          resetPhotoTimer();
+        photoNextBtn.addEventListener('click', function () {
+          showPhotoSlide(currentPhotoIdx + 1, true);
+          restartPhotoAutoplay();
         });
       }
 
-      if (photoAutoBtn) {
-        photoAutoBtn.addEventListener("click", function () {
-          photoAutoplay = !photoAutoplay;
-          photoAutoBtn.textContent = photoAutoplay ? "Pause" : "Play";
-          if (photoAutoplay) {
-            startPhotoTimer();
+      if (photoAutoplayBtn) {
+        photoAutoplayBtn.textContent = photoAutoplaying ? 'Pause' : 'Play';
+        photoAutoplayBtn.setAttribute('aria-pressed', photoAutoplaying ? 'false' : 'true');
+        photoAutoplayBtn.addEventListener('click', function () {
+          photoAutoplaying = !photoAutoplaying;
+          photoAutoplayBtn.textContent = photoAutoplaying ? 'Pause' : 'Play';
+          photoAutoplayBtn.setAttribute('aria-pressed', photoAutoplaying ? 'false' : 'true');
+          if (photoAutoplaying) {
+            startPhotoAutoplay();
           } else {
-            stopPhotoTimer();
+            stopPhotoAutoplay();
           }
         });
       }
 
       if (photoStage) {
-        var startX = 0;
+        var touchStartX = 0;
         photoStage.addEventListener(
-          "touchstart",
+          'touchstart',
           function (e) {
             if (e.changedTouches && e.changedTouches.length) {
-              startX = e.changedTouches[0].clientX;
+              touchStartX = e.changedTouches[0].clientX;
             }
           },
           { passive: true }
         );
+
         photoStage.addEventListener(
-          "touchend",
+          'touchend',
           function (e) {
             if (e.changedTouches && e.changedTouches.length) {
-              var dx = e.changedTouches[0].clientX - startX;
+              var dx = e.changedTouches[0].clientX - touchStartX;
               if (Math.abs(dx) > 40) {
-                goToPhotoSlide(dx < 0 ? photoIndex + 1 : photoIndex - 1);
-                resetPhotoTimer();
+                showPhotoSlide(currentPhotoIdx + (dx < 0 ? 1 : -1), true);
+                restartPhotoAutoplay();
               }
             }
           },
@@ -2089,125 +2300,205 @@
         );
       }
 
-      filterPhotoSlides("all");
-      startPhotoTimer();
+      applyPhotoFilter('all');
+      startPhotoAutoplay();
 
-      // --- Separate Highlights Video Carousel Controller ---
-      var videoReels = [
+      // =====================================================================
+      // 5. DEDICATED HIGHLIGHTS VIDEO CAROUSEL (./video_1.mp4 & ./video1.mp4)
+      // =====================================================================
+      var reels = [
         {
-          id: "highlightVideo0",
-          title: "Lucas's 1st Birthday Celebration — 04:19",
-          subtitle: "Jump to a moment in ./video_1.mp4 or switch between highlight reels.",
+          id: 'highlightVideo0',
+          title: "Lucas's 1st Birthday Celebration (04:19)",
+          caption: 'Birthday Event Highlight · ./video_1.mp4',
           chapters: [
-            { label: "00:00 Intro", sec: 0 },
-            { label: "00:10 Wishes", sec: 10 },
-            { label: "01:38 Entrance", sec: 98 },
-            { label: "02:18 Games", sec: 138 }
+            { label: '00:00 Intro', seconds: 0 },
+            { label: '00:10 Wishes', seconds: 10 },
+            { label: '01:38 Entrance', seconds: 98 },
+            { label: '02:18 Games', seconds: 138 }
           ]
         },
         {
-          id: "highlightVideo1",
-          title: "Sasha's 18th Debut Highlight Reel — 04:50",
-          subtitle: "Jump to a moment in ./video1.mp4 or switch between highlight reels.",
+          id: 'highlightVideo1',
+          title: "Sasha's 18th Debut Highlight Reel (04:50)",
+          caption: 'Debut Event Highlight · ./video1.mp4',
           chapters: [
-            { label: "00:00 Opening", sec: 0 },
-            { label: "00:33 Grand Entry", sec: 33 },
-            { label: "01:14 Roses & Messages", sec: 74 },
-            { label: "02:40 Toast & Celebration", sec: 160 }
+            { label: '00:00 Opening', seconds: 0 },
+            { label: '00:20 Arrival', seconds: 20 },
+            { label: '01:01 Toast', seconds: 61 },
+            { label: '02:13 Tribute', seconds: 133 },
+            { label: '03:20 Celebration', seconds: 200 }
           ]
         }
       ];
 
-      var videoSlides = document.querySelectorAll("#videoStage .video-slide");
-      var videoPrevBtn = document.getElementById("videoPrevBtn");
-      var videoNextBtn = document.getElementById("videoNextBtn");
-      var videoTitleEl = document.getElementById("videoTitleDisplay");
-      var videoSubEl = document.getElementById("videoSubtitleDisplay");
-      var chapterWrap = document.getElementById("videoChapterButtons");
-      var currentVideoIdx = 0;
+      var videoSlides = document.querySelectorAll('.video-slide');
+      var activeVideoTitle = document.getElementById('activeVideoTitle');
+      var activeVideoCaption = document.getElementById('activeVideoCaption');
+      var videoChapterBar = document.getElementById('videoChapterBar');
+      var videoPrevBtn = document.getElementById('videoPrevBtn');
+      var videoNextBtn = document.getElementById('videoNextBtn');
+      var currentReelIdx = 0;
 
-      videoReels.forEach(function (reel) {
+      // Attach error fallbacks to video elements
+      reels.forEach(function (reel) {
         var vid = document.getElementById(reel.id);
-        if (vid) {
-          vid.addEventListener("error", function onVidErr() {
-            vid.removeEventListener("error", onVidErr);
-            vid.style.display = "none";
-            if (vid.nextElementSibling) {
-              vid.nextElementSibling.style.display = "flex";
-            }
-          });
-        }
+        if (!vid) return;
+        var slideWrap = vid.closest('.video-slide');
+        var fbPanel = slideWrap ? slideWrap.querySelector('[data-video-fallback]') : null;
+
+        vid.addEventListener('error', function onVidErr() {
+          vid.removeEventListener('error', onVidErr);
+          vid.style.display = 'none';
+          if (fbPanel) {
+            fbPanel.classList.add('is-visible');
+          }
+        });
       });
 
-      function renderVideoReel(idx) {
-        var total = videoReels.length;
-        currentVideoIdx = ((idx % total) + total) % total;
+      function renderChapterButtons(reelObj) {
+        if (!videoChapterBar) return;
+        videoChapterBar.innerHTML = '<span class="chapter-jump-label">Jump to:</span>';
 
-        videoSlides.forEach(function (slide, i) {
-          var isCurr = i === currentVideoIdx;
-          slide.classList.toggle("is-active", isCurr);
-          var vid = slide.querySelector("video");
-          if (vid && !isCurr && typeof vid.pause === "function") {
+        reelObj.chapters.forEach(function (ch) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chapter-btn';
+          btn.textContent = ch.label;
+          btn.addEventListener('click', function () {
+            var vid = document.getElementById(reelObj.id);
+            if (!vid) return;
             try {
-              vid.pause();
+              if (vid.readyState >= 1) {
+                vid.currentTime = ch.seconds;
+              } else {
+                vid.addEventListener('loadedmetadata', function seekOnce() {
+                  vid.removeEventListener('loadedmetadata', seekOnce);
+                  vid.currentTime = ch.seconds;
+                });
+              }
+              if (typeof vid.play === 'function') {
+                var playPromise = vid.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                  playPromise.catch(function () {});
+                }
+              }
             } catch (err) {
-              // Ignore pause errors before metadata loads
+              // Ignore seek errors when media source is unavailable
             }
+          });
+          videoChapterBar.appendChild(btn);
+        });
+      }
+
+      function showReel(idx) {
+        var total = reels.length;
+        currentReelIdx = ((idx % total) + total) % total;
+
+        // Pause inactive videos safely
+        reels.forEach(function (r, i) {
+          var v = document.getElementById(r.id);
+          if (v && i !== currentReelIdx && typeof v.pause === 'function') {
+            try { v.pause(); } catch (err) {}
           }
         });
 
-        var reel = videoReels[currentVideoIdx];
-        if (videoTitleEl) videoTitleEl.textContent = reel.title;
-        if (videoSubEl) videoSubEl.textContent = reel.subtitle;
+        videoSlides.forEach(function (sl, i) {
+          sl.classList.toggle('is-active', i === currentReelIdx);
+        });
 
-        if (chapterWrap) {
-          chapterWrap.innerHTML = "";
-          reel.chapters.forEach(function (ch) {
-            var b = document.createElement("button");
-            b.type = "button";
-            b.className = "chapter-btn";
-            b.textContent = ch.label;
-            b.addEventListener("click", function () {
-              var activeVid = document.getElementById(reel.id);
-              if (activeVid) {
-                try {
-                  activeVid.currentTime = ch.sec;
-                  if (typeof activeVid.play === "function") {
-                    activeVid.play().catch(function () {});
-                  }
-                } catch (err) {
-                  // Safe seek fallback
-                }
-              }
-            });
-            chapterWrap.appendChild(b);
-          });
-        }
+        var currentReel = reels[currentReelIdx];
+        if (activeVideoTitle) activeVideoTitle.textContent = currentReel.title;
+        if (activeVideoCaption) activeVideoCaption.textContent = currentReel.caption;
+        renderChapterButtons(currentReel);
       }
 
       if (videoPrevBtn) {
-        videoPrevBtn.addEventListener("click", function () {
-          renderVideoReel(currentVideoIdx - 1);
+        videoPrevBtn.addEventListener('click', function () {
+          showReel(currentReelIdx - 1);
         });
       }
+
       if (videoNextBtn) {
-        videoNextBtn.addEventListener("click", function () {
-          renderVideoReel(currentVideoIdx + 1);
+        videoNextBtn.addEventListener('click', function () {
+          showReel(currentReelIdx + 1);
         });
       }
 
-      renderVideoReel(0);
+      showReel(0);
 
-      // --- Services Pre-fill & Facebook Inquiry Builder ---
-      var bookingForm = document.getElementById("bookingForm");
-      var previewEl = document.getElementById("inquiryPreviewText");
-      var feedbackEl = document.getElementById("inquiryFeedback");
-      var copyOnlyBtn = document.getElementById("copyOnlyBtn");
-      var clearFormBtn = document.getElementById("clearFormBtn");
+      // =====================================================================
+      // 6. CLIPBOARD UTILITY & CONTACT COPY BUTTONS
+      // =====================================================================
+      var inquiryStatusEl = document.getElementById('inquiryStatus');
+
+      function setStatusMsg(msg) {
+        if (inquiryStatusEl) {
+          inquiryStatusEl.textContent = msg;
+        }
+      }
+
+      function copyToClipboard(text, callback) {
+        if (!text) {
+          callback(false);
+          return;
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(
+            function () { callback(true); },
+            function () { legacyCopy(text, callback); }
+          );
+        } else {
+          legacyCopy(text, callback);
+        }
+      }
+
+      function legacyCopy(text, callback) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          callback(Boolean(ok));
+        } catch (err) {
+          callback(false);
+        }
+      }
+
+      document.querySelectorAll('[data-copy-value]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-copy-value') || '';
+          var origLabel = btn.textContent;
+          copyToClipboard(val, function (ok) {
+            if (ok) {
+              btn.textContent = 'Copied';
+              window.setTimeout(function () {
+                btn.textContent = origLabel;
+              }, 1500);
+            }
+          });
+        });
+      });
+
+      // =====================================================================
+      // 7. FACEBOOK BOOKING INQUIRY BUILDER
+      // =====================================================================
+      var inquiryForm = document.getElementById('inquiryForm');
+      var inquiryPreviewEl = document.getElementById('inquiryPreview');
+      var copyAndOpenFbBtn = document.getElementById('copyAndOpenFbBtn');
+      var copyMessageOnlyBtn = document.getElementById('copyMessageOnlyBtn');
+      var clearInquiryBtn = document.getElementById('clearInquiryBtn');
 
       function valOf(id) {
         var el = document.getElementById(id);
-        return el && typeof el.value === "string" ? el.value.trim() : "";
+        return el && typeof el.value === 'string' ? el.value.trim() : '';
       }
 
       function setVal(id, v) {
@@ -2216,92 +2507,109 @@
       }
 
       function composeMessage() {
-        var name = valOf("inqName") || "[Your Name]";
-        var phone = valOf("inqPhone") || "[Contact Number]";
-        var location = valOf("inqLocation") || "[Address / Location]";
-        var eventType = valOf("inqEventType") || "[Event / Session Type]";
-        var date = valOf("inqDate") || "[Preferred Date]";
-        var notes = valOf("inqNotes");
+        var name = valOf('clientName') || '[Your Name]';
+        var phone = valOf('clientPhone') || '[Contact Number]';
+        var address = valOf('clientAddress') || '[Address / Venue]';
+        var eventType = valOf('eventType') || '[Event / Session Type]';
+        var eventDate = valOf('eventDate') || '[Preferred Date]';
+        var notes = valOf('clientNotes');
 
         var lines = [
-          "Hello Michael Angelo Visuals! I would like to inquire about a booking:",
-          "",
-          "• Name: " + name,
-          "• Contact Number: " + phone,
-          "• Address / Location: " + location,
-          "• Event / Session: " + eventType,
-          "• Preferred Date: " + date
+          'Hi Michael Angelo Visuals! I would like to inquire about a booking:',
+          '',
+          '• Name: ' + name,
+          '• Contact Number: ' + phone,
+          '• Address / Venue: ' + address,
+          '• Event / Session: ' + eventType,
+          '• Preferred Date: ' + eventDate
         ];
+
         if (notes) {
-          lines.push("• Notes: " + notes);
+          lines.push('• Notes: ' + notes);
         }
-        return lines.join("\n");
+
+        lines.push('', 'Sent via Michael Angelo Visuals');
+        return lines.join('\n');
       }
 
       function refreshPreview() {
-        if (previewEl) previewEl.textContent = composeMessage();
+        if (inquiryPreviewEl) {
+          inquiryPreviewEl.textContent = composeMessage();
+        }
       }
 
-      ["inqName", "inqPhone", "inqLocation", "inqEventType", "inqDate", "inqNotes"].forEach(function (id) {
+      ['clientName', 'clientPhone', 'clientAddress', 'eventType', 'eventDate', 'clientNotes'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) {
-          el.addEventListener("input", refreshPreview);
-          el.addEventListener("change", refreshPreview);
+          el.addEventListener('input', refreshPreview);
+          el.addEventListener('change', refreshPreview);
         }
       });
 
-      document.querySelectorAll("[data-prefill-event]").forEach(function (card) {
-        card.addEventListener("click", function () {
-          var chosen = card.getAttribute("data-prefill-event") || "";
-          setVal("inqEventType", chosen);
-          refreshPreview();
-          if (feedbackEl) {
-            feedbackEl.textContent = "Selected \"" + chosen + "\" in the inquiry form.";
+      document.querySelectorAll('[data-select-event]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-select-event') || '';
+          if (selected) {
+            setVal('eventType', selected);
+            refreshPreview();
+            setStatusMsg('Selected "' + selected + '" in your booking inquiry.');
+            var inquirySec = document.getElementById('inquiry');
+            if (inquirySec && typeof inquirySec.scrollIntoView === 'function') {
+              inquirySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           }
-          var target = document.getElementById("inquiry");
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
 
-      if (copyOnlyBtn) {
-        copyOnlyBtn.addEventListener("click", function () {
+      if (copyMessageOnlyBtn) {
+        copyMessageOnlyBtn.addEventListener('click', function () {
           var msg = composeMessage();
           refreshPreview();
           copyToClipboard(msg, function (ok) {
-            if (feedbackEl) {
-              feedbackEl.textContent = ok
-                ? "Inquiry copied! Paste it into Facebook Messenger."
-                : "Unable to auto-copy. Please copy from the preview box.";
-            }
+            setStatusMsg(
+              ok
+                ? 'Inquiry copied! Paste it into Facebook Messenger for Michael Angelo Visuals.'
+                : 'Could not auto-copy. Please copy from the preview box.'
+            );
           });
         });
       }
 
-      if (bookingForm) {
-        bookingForm.addEventListener("submit", function (e) {
-          e.preventDefault();
+      if (copyAndOpenFbBtn) {
+        copyAndOpenFbBtn.addEventListener('click', function () {
           var msg = composeMessage();
           refreshPreview();
           copyToClipboard(msg, function (ok) {
-            if (feedbackEl) {
-              feedbackEl.textContent = ok
-                ? "Copied to clipboard! Opening Facebook so you can paste your inquiry."
-                : "Opening Facebook—please copy your inquiry from the preview box.";
-            }
+            setStatusMsg(
+              ok
+                ? 'Inquiry copied! Opening Facebook so you can paste and send.'
+                : 'Opening Facebook—please copy the message from the preview box.'
+            );
             try {
-              window.open("https://www.facebook.com/michaelangelovisuals", "_blank", "noopener,noreferrer");
+              window.open('https://www.facebook.com/michaelangelovisuals', '_blank', 'noopener,noreferrer');
             } catch (err) {
-              window.location.href = "https://www.facebook.com/michaelangelovisuals";
+              window.location.href = 'https://www.facebook.com/michaelangelovisuals';
             }
           });
         });
       }
 
-      if (clearFormBtn) {
-        clearFormBtn.addEventListener("click", function () {
-          if (bookingForm) bookingForm.reset();
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (copyAndOpenFbBtn) {
+            copyAndOpenFbBtn.click();
+          }
+        });
+      }
+
+      if (clearInquiryBtn) {
+        clearInquiryBtn.addEventListener('click', function () {
+          if (inquiryForm) {
+            inquiryForm.reset();
+          }
           refreshPreview();
-          if (feedbackEl) feedbackEl.textContent = "Form cleared.";
+          setStatusMsg('Inquiry fields cleared.');
         });
       }
 
